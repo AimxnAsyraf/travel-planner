@@ -6,6 +6,7 @@ import { Day } from './views/Day';
 import { TaxiCard } from './views/TaxiCard';
 import { Bookings } from './views/Bookings';
 import { Emergency } from './views/Emergency';
+import { Budget } from './views/Budget';
 import { Placeholder } from './views/Placeholder';
 
 const NAV = [
@@ -31,7 +32,7 @@ export function App({ initial, url }: { initial: LoadResult; url?: string }) {
           <Route path="/hari/:date" component={(p: { date: string }) => <Day trip={trip} date={p.date} />} />
           <Route path="/teksi/:date/:itemId" component={(p: { date: string; itemId: string }) => <TaxiCard trip={trip} date={p.date} itemId={p.itemId} />} />
           <Route path="/tempahan" component={() => <Bookings trip={trip} />} />
-          <Route path="/bajet" component={Placeholder} />
+          <Route path="/bajet" component={() => <Budget trip={trip} />} />
           <Route path="/senarai" component={Placeholder} />
           <Route path="/kecemasan" component={() => <Emergency trip={trip} />} />
           <Route path="/edit" component={Placeholder} />

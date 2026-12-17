@@ -56,7 +56,7 @@ describe('App shell', () => {
   });
 
   it('renders a placeholder for not-yet-built routes', () => {
-    render(<App initial={{ trip: sampleTrip, stale: false }} url="/bajet" />);
+    render(<App initial={{ trip: sampleTrip, stale: false }} url="/senarai" />);
     expect(screen.getByText(ms.comingSoon)).toBeTruthy();
   });
 });

@@ -52,7 +52,23 @@ export const ms = {
       perkhidmatan: 'Perkhidmatan',
     },
   },
+  budget: {
+    title: 'Bajet',
+    total: 'Jumlah dibelanjakan',
+    live: 'Kadar hari ini',
+    cache: 'Kadar tersimpan ({date})',
+    balances: 'Baki setiap orang',
+    owed: 'Akan terima',
+    owes: 'Perlu bayar',
+    settle: 'Penyelesaian',
+    pays: 'bayar',
+    expenses: 'Senarai perbelanjaan',
+    empty: 'Tiada perbelanjaan lagi.',
+  },
   offline: {
     banner: 'Kemas kini terakhir:',
   },
 } as const;
+
+export const fill = (template: string, vars: Record<string, string>): string =>
+  template.replace(/\{(\w+)\}/g, (_, k: string) => vars[k] ?? '');
