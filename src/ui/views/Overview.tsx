@@ -12,6 +12,9 @@ export const formatRange = (from: string, to: string) => `${rangeFmt.format(at(f
 
 export function Overview({ trip, now = new Date() }: { trip: Trip; now?: Date; path?: string }) {
   const today = todayInChina(now);
+  // ISO dates sort as strings. Copy first: the trip is shared state.
+  const stops = [...trip.stops].sort((a, b) => a.from.localeCompare(b.from));
+  const days = [...trip.days].sort((a, b) => a.date.localeCompare(b.date));
   return (
     <div>
       <header class="app-header">
@@ -20,13 +23,13 @@ export function Overview({ trip, now = new Date() }: { trip: Trip; now?: Date; p
       </header>
       <div class="view">
         <h2>{trip.title}</h2>
-        {trip.stops.map((s) => (
+        {stops.map((s) => (
           <section class="stop" data-testid={`stop-${s.id}`} key={s.id}>
             <h3 class="stop-head">
               {s.city} {s.cityZh} <span class="stop-range">{formatRange(s.from, s.to)}</span>
             </h3>
-            {trip.days.filter((d) => d.stopId === s.id).map((d) => (
-              <a key={d.date} class={`day-row${d.date === today ? ' today' : ''}`} href={`/hari/${d.date}`}>
+            {days.filter((d) => d.stopId === s.id).map((d) => (
+              <a key={d.date} class={`day-row${d.date === today ? ' today' : ''}`} href={`/hari/${encodeURIComponent(d.date)}`}>
                 <span>{formatDay(d.date)}</span>
                 <span>{ms.overview.items(d.items.length)}</span>
               </a>

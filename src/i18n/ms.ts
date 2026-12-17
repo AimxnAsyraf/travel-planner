@@ -23,6 +23,7 @@ export const ms = {
   },
   taxi: {
     back: 'Kembali ke hari',
+    backBookings: 'Kembali ke tempahan',
   },
   bookings: {
     title: 'Tempahan',

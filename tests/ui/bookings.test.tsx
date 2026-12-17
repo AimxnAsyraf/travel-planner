@@ -87,3 +87,39 @@ describe('Bookings', () => {
     expect(screen.getByText(ms.bookings.empty)).toBeTruthy();
   });
 });
+
+describe('Bookings place details (I4, m3)', () => {
+  it('shows the Chinese address and a Kad Teksi link only for bookings with a place', () => {
+    const t = trip();
+    t.bookings[2].place!.addressZh = '成都市锦江区春熙路1号';
+    render(<Bookings trip={t} />);
+    expect(screen.getByText('成都市锦江区春熙路1号')).toBeTruthy();
+    const taxi = screen.getAllByText(ms.day.taxi);
+    expect(taxi).toHaveLength(1);
+    expect(taxi[0].getAttribute('href')).toBe('/kad-teksi/h1');
+    expect(taxi[0].classList.contains('btn')).toBe(true);
+  });
+
+  it('encodes booking ids in the Kad Teksi link', () => {
+    const t = trip();
+    t.bookings[2].id = 'h 1';
+    render(<Bookings trip={t} />);
+    expect(screen.getByText(ms.day.taxi).getAttribute('href')).toBe('/kad-teksi/h%201');
+  });
+
+  it('scrolls to a booking whose id needed encoding in the hash', () => {
+    const t = trip();
+    t.bookings[2].id = 'h 1';
+    const spy = vi.fn();
+    Element.prototype.scrollIntoView = spy;
+    location.hash = '#booking-h%201';
+    render(<Bookings trip={t} />);
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(spy.mock.contexts[0]).toBe(document.getElementById('booking-h 1'));
+  });
+
+  it('ignores a malformed hash instead of crashing', () => {
+    location.hash = '#booking-%E0%A4%A';
+    expect(() => render(<Bookings trip={trip()} />)).not.toThrow();
+  });
+});

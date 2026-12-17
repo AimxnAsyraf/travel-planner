@@ -1,9 +1,17 @@
-import type { Trip } from '../../model/types';
+import type { Item, Trip } from '../../model/types';
 import { sortItems } from '../../time/today';
 import { amapUrl } from '../../nav/amap';
 import { ms } from '../../i18n/ms';
 import { KindIcon } from '../icons';
+import { PlaceLines } from './PlaceLines';
 import { formatDay } from './Overview';
+
+const enc = encodeURIComponent;
+
+function timeRange(it: Item): string | null {
+  if (!it.time && !it.endTime) return null;
+  return it.endTime ? `${it.time ?? ''}–${it.endTime}` : it.time!;
+}
 
 export function Day({ trip, date }: { trip: Trip; date: string; path?: string }) {
   const day = trip.days.find((d) => d.date === date);
@@ -19,21 +27,19 @@ export function Day({ trip, date }: { trip: Trip; date: string; path?: string })
           <article class="item" key={it.id}>
             <div class="item-head">
               <KindIcon kind={it.kind} />
-              {it.time && <span class="item-time">{it.time}</span>}
+              {timeRange(it) && <span class="item-time">{timeRange(it)}</span>}
               <strong data-testid="item-title">{it.title}</strong>
             </div>
-            {it.place && (
-              <div>{it.place.name}{it.place.nameZh && <> <span>{it.place.nameZh}</span></>}</div>
-            )}
+            {it.place && <PlaceLines place={it.place} />}
             {it.notes && <p class="item-notes">{it.notes}</p>}
             <div class="item-actions">
               {it.place && (
                 <>
                   <a class="btn" href={amapUrl(it.place)} target="_blank" rel="noopener">{ms.day.openAmap}</a>
-                  <a class="btn" href={`/teksi/${day.date}/${it.id}`}>{ms.day.taxi}</a>
+                  <a class="btn" href={`/teksi/${enc(day.date)}/${enc(it.id)}`}>{ms.day.taxi}</a>
                 </>
               )}
-              {it.bookingId && <a class="btn" href={`/tempahan#booking-${it.bookingId}`}>{ms.day.viewBooking}</a>}
+              {it.bookingId && <a class="btn" href={`/tempahan#booking-${enc(it.bookingId)}`}>{ms.day.viewBooking}</a>}
             </div>
           </article>
         ))}

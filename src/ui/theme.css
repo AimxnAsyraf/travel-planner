@@ -48,3 +48,4 @@ a { color: var(--chili); }
 .editor-lock { border: 0; padding: 0; margin: 0; min-width: 0; }
 .editor-error { color: var(--chili); margin: 0; }
 .editor-section summary { min-height: 44px; display: flex; align-items: center; }
+.place-address { font-size: .875rem; opacity: .8; }

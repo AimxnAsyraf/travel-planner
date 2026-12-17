@@ -2,6 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import type { Booking, BookingKind, Trip } from '../../model/types';
 import { amapUrl } from '../../nav/amap';
 import { ms } from '../../i18n/ms';
+import { PlaceLines } from './PlaceLines';
 
 const ORDER: BookingKind[] = ['penerbangan', 'kereta-api', 'hotel', 'tiket', 'lain'];
 const fmt = new Intl.DateTimeFormat('ms-MY', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Shanghai' });
@@ -35,9 +36,11 @@ function CopyButton({ text }: { text: string }) {
 
 export function Bookings({ trip }: { trip: Trip; path?: string }) {
   useEffect(() => {
-    const m = /^#(booking-.+)$/.exec(location.hash);
+    const m = /^#booking-(.+)$/.exec(location.hash);
     if (!m) return;
-    const el = document.getElementById(m[1]);
+    let id: string;
+    try { id = decodeURIComponent(m[1]); } catch { return; }
+    const el = document.getElementById(`booking-${id}`);
     if (el && typeof el.scrollIntoView === 'function') el.scrollIntoView();
   }, []);
 
@@ -63,12 +66,11 @@ export function Bookings({ trip }: { trip: Trip; path?: string }) {
                     <CopyButton text={b.ref} />
                   </div>
                 )}
-                {b.place && (
-                  <div>{b.place.name}{b.place.nameZh && <> <span>{b.place.nameZh}</span></>}</div>
-                )}
+                {b.place && <PlaceLines place={b.place} />}
                 {(b.place || b.url) && (
                   <div class="item-actions">
                     {b.place && <a class="btn" href={amapUrl(b.place)} target="_blank" rel="noopener">{ms.day.openAmap}</a>}
+                    {b.place && <a class="btn" href={`/kad-teksi/${encodeURIComponent(b.id)}`}>{ms.day.taxi}</a>}
                     {b.url && <a class="btn" href={b.url} target="_blank" rel="noopener">{ms.bookings.openLink}</a>}
                   </div>
                 )}

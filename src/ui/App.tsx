@@ -5,7 +5,7 @@ import type { Trip } from '../model/types';
 import { ms } from '../i18n/ms';
 import { Overview } from './views/Overview';
 import { Day } from './views/Day';
-import { TaxiCard } from './views/TaxiCard';
+import { BookingTaxiCard, TaxiCard } from './views/TaxiCard';
 import { Bookings } from './views/Bookings';
 import { Emergency } from './views/Emergency';
 import { Budget } from './views/Budget';
@@ -52,6 +52,7 @@ export function App({ initial, url, fetchFn = fetch, storage = localStorage }: A
           <Overview path="/" trip={trip} />
           <Day path="/hari/:date" trip={trip} date="" />
           <TaxiCard path="/teksi/:date/:itemId" trip={trip} date="" itemId="" />
+          <BookingTaxiCard path="/kad-teksi/:bookingId" trip={trip} bookingId="" />
           <Bookings path="/tempahan" trip={trip} />
           <Budget path="/bajet" trip={trip} />
           <Lists path="/senarai" trip={trip} />

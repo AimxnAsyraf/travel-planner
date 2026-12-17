@@ -13,6 +13,20 @@ const store = () => {
 };
 
 describe('Overview', () => {
+  it('lists stops by start date and days by date, without mutating the trip (I5)', () => {
+    const t = structuredClone(sampleTrip);
+    t.stops.reverse();
+    t.days.reverse();
+    const before = JSON.stringify(t);
+    render(<Overview trip={t} now={new Date('2026-12-01T00:00:00Z')} />);
+    const stops = Array.from(document.querySelectorAll('[data-testid^="stop-"]')).map((e) => e.getAttribute('data-testid'));
+    expect(stops).toEqual(['stop-s1', 'stop-s2']);
+    const hrefs = Array.from(document.querySelectorAll('a.day-row')).map((a) => a.getAttribute('href'));
+    expect(hrefs).toEqual(['/hari/2027-01-10', '/hari/2027-01-11', '/hari/2027-01-13']);
+    expect(JSON.stringify(t)).toBe(before);
+  });
+
+
   it('groups days under each stop with city and cityZh', () => {
     render(<Overview trip={sampleTrip} now={new Date('2026-12-01T00:00:00Z')} />);
     const s1 = screen.getByTestId('stop-s1');
