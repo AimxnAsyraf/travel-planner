@@ -32,3 +32,10 @@ a { color: var(--chili); }
 .taxi-small { font-size: 1.5rem; }
 .taxi-warning { background: #fff1c2; padding: 12px; border-radius: 8px; margin-top: 16px; }
 .icon { width: 24px; height: 24px; flex: none; }
+
+.tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+.tab { flex: 1; min-height: 44px; border: 1px solid var(--tea); border-radius: 8px; background: #fff; color: var(--ink); font: inherit; }
+.tab[aria-selected="true"] { background: var(--tea); color: #fff; }
+.check-row { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; margin-bottom: 6px; background: #fff; border: 1px solid #e6dccb; border-radius: 8px; }
+.check-row input { width: 24px; height: 24px; flex: none; }
+.check-row.done span { text-decoration: line-through; opacity: .6; }

@@ -68,6 +68,15 @@ export const ms = {
   offline: {
     banner: 'Kemas kini terakhir:',
   },
+  lists: {
+    title: 'Senarai',
+    checklist: 'Senarai Semak',
+    packing: 'Senarai Barang',
+    ungrouped: 'Lain-lain',
+    deviceOnly: 'Tanda semak disimpan di telefon anda sahaja.',
+    emptyChecklist: 'Tiada senarai semak lagi.',
+    emptyPacking: 'Tiada senarai barang lagi.',
+  },
 } as const;
 
 export const fill = (template: string, vars: Record<string, string>): string =>
