@@ -40,11 +40,13 @@ Tetapkan kunci terbitan:
 npx wrangler secret put PUBLISH_SECRET
 ```
 
-Bina dan terbitkan:
+Bina dan terbitkan (kali pertama, atau secara manual):
 
 ```bash
 npm run deploy
 ```
+
+Terbitan automatik: Worker `chengdu-trip` disambungkan ke repo ini melalui Cloudflare Workers Builds (Settings → Builds). Setiap push ke `main` dibina dengan `npm run build` dan diterbitkan dengan `npx wrangler deploy`, jadi menggabungkan PR terus mengemas kini laman langsung. Data perjalanan (KV) dan kunci terbitan tidak berubah semasa terbitan.
 
 Muat naik data awal (`data/trip.seed.json`):
 
