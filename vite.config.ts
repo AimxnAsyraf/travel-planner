@@ -18,9 +18,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html}'],
-        runtimeCaching: [
-          { urlPattern: ({ url }) => url.pathname === '/api/snapshot', handler: 'NetworkFirst', options: { cacheName: 'snapshot', networkTimeoutSeconds: 8 } },
-        ],
+        navigateFallbackDenylist: [/^\/api\//],
       },
     }),
   ],

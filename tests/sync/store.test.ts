@@ -72,9 +72,15 @@ describe('draft', () => {
     discardDraft(localStorage);
     expect(getDraft(localStorage)).toBeNull();
   });
-  it('corrupt draft is null', () => {
+  it('corrupt draft is null but key is kept', () => {
     localStorage.setItem('draft', '{bad');
     expect(getDraft(localStorage)).toBeNull();
+    expect(localStorage.getItem('draft')).toBe('{bad');
+  });
+  it('parseable but invalid draft is still returned', () => {
+    const d = { ...sampleTrip, title: '' };
+    saveDraft(localStorage, d);
+    expect(getDraft(localStorage)).toEqual(d);
   });
 });
 

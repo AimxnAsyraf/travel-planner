@@ -49,7 +49,15 @@ export async function loadTrip(fetchFn: typeof fetch, storage: KV): Promise<Load
 }
 
 export function getDraft(storage: KV): Trip | null {
-  return parseTrip(storage.getItem('draft'));
+  // Structural check only: a mid-edit draft may be invalid. Full validation happens in publish and on the server.
+  const raw = storage.getItem('draft');
+  if (raw == null) return null;
+  try {
+    const v = JSON.parse(raw);
+    return v && typeof v === 'object' && typeof v.version === 'number' && Array.isArray(v.days) ? (v as Trip) : null;
+  } catch {
+    return null;
+  }
 }
 
 export function saveDraft(storage: KV, t: Trip): void {
