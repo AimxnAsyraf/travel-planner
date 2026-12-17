@@ -25,6 +25,18 @@ describe('amapUrl', () => {
   });
 });
 
+describe('empty-string Chinese fields', () => {
+  it('amapUrl falls back to English name and city', () => {
+    const url = amapUrl({ name: 'Mystery Cafe', nameZh: '', city: 'Chengdu', cityZh: '' });
+    expect(url).toContain('keyword=Mystery%20Cafe');
+    expect(url).toContain('city=Chengdu');
+  });
+  it('taxiCard shows English name, warns, and omits empty address', () => {
+    const c = taxiCard({ name: 'Mystery Cafe', nameZh: '', addressZh: '', city: 'Chengdu' });
+    expect(c).toEqual({ big: 'Mystery Cafe', warning: ms.noChineseName });
+  });
+});
+
 describe('taxiCard', () => {
   it('shows Chinese name and address', () => {
     expect(taxiCard(full)).toEqual({ big: full.nameZh, small: full.addressZh });
