@@ -1,12 +1,20 @@
 {
-  "name": "chengdu-trip",
-  "compatibility_date": "2026-12-17",
-  "main": "worker/index.ts",
-  "assets": {
-    "directory": "./dist",
-    "binding": "ASSETS",
-    "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*"]
-  },
-  "kv_namespaces": [{ "binding": "TRIP", "id": "REPLACE_WITH_KV_NAMESPACE_ID" }]
+	"name": "chengdu-trip",
+	"compatibility_date": "2026-12-17",
+	"main": "worker/index.ts",
+	"assets": {
+		"directory": "./dist",
+		"binding": "ASSETS",
+		"not_found_handling": "single-page-application",
+		"run_worker_first": [
+			"/api/*"
+		]
+	},
+	"kv_namespaces": [
+		{
+			"binding": "TRIP",
+			"id": "e4d6f248880b4e508f16802fd5831e89",
+			"remote": true
+		}
+	]
 }
