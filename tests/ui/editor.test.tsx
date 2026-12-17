@@ -143,6 +143,35 @@ describe('Draft bar', () => {
     await waitFor(() => expect(onPublished).toHaveBeenCalledWith(published));
     expect(screen.queryByText(e.draftBar)).toBeNull();
     expect(getDraft(localStorage)).toBeNull();
+    expect(screen.getByText(e.published)).toBeTruthy();
+  });
+
+  it('rebases a conflicting draft onto the latest version, then publishes', async () => {
+    const latest = { ...trip(), version: 7 };
+    const calls: any[] = [];
+    const f = vi.fn(async (url: any, init?: any) => {
+      calls.push([url, init]);
+      if (init?.method !== 'PUT') return res(200, latest);
+      return calls.filter((c) => c[1]?.method === 'PUT').length === 1 ? res(409, { version: 7 }) : res(200, { ...latest, version: 8 });
+    }) as unknown as typeof fetch;
+    const onPublished = await setup(f);
+    clickPublish();
+    fireEvent.click(await screen.findByRole('button', { name: e.rebase }));
+    await waitFor(() => expect(screen.queryByText(e.errors.conflict)).toBeNull());
+    expect(getDraft(localStorage)!.version).toBe(7);
+    expect(getDraft(localStorage)!.checklist.some((c) => c.text === 'Beli eSIM')).toBe(true);
+    clickPublish();
+    await waitFor(() => expect(onPublished).toHaveBeenCalled());
+    const puts = calls.filter((c) => c[1]?.method === 'PUT');
+    expect(JSON.parse(puts[1][1].body).baseVersion).toBe(7);
+  });
+
+  it('shows the offline message when rebase cannot reach the server', async () => {
+    const f = vi.fn(async (_u: any, init?: any) => { if (init?.method === 'PUT') return res(409, {}); throw new Error('x'); }) as unknown as typeof fetch;
+    await setup(f);
+    clickPublish();
+    fireEvent.click(await screen.findByRole('button', { name: e.rebase }));
+    expect(await screen.findByText(e.errors.offline)).toBeTruthy();
   });
 
   it('discard asks for confirmation first', async () => {
@@ -155,6 +184,36 @@ describe('Draft bar', () => {
     expect(getDraft(localStorage)).toBeNull();
     expect(screen.queryByText(e.draftBar)).toBeNull();
     expect(screen.queryByText('Beli eSIM')).toBeNull();
+    confirm.mockRestore();
+  });
+});
+
+describe('Section row identity', () => {
+  it('deleting a row above an open form does not corrupt the others', () => {
+    withSecret();
+    const t = trip();
+    t.checklist = [{ id: 'a', text: 'A' }, { id: 'b', text: 'B' }, { id: 'c', text: 'C' }];
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    render(<Editor trip={t} storage={localStorage} />);
+    fireEvent.click(screen.getByRole('button', { name: `${e.edit} B` }));
+    fireEvent.input(screen.getByLabelText(e.f.text), { target: { value: 'B2' } });
+    fireEvent.click(screen.getByRole('button', { name: `${e.del} A` }));
+    expect(confirm).toHaveBeenCalledWith(e.confirmDelete);
+    expect(screen.queryByLabelText(e.f.text)).toBeNull();
+    expect(getDraft(localStorage)!.checklist.map((c) => c.text)).toEqual(['B', 'C']);
+    confirm.mockRestore();
+  });
+
+  it('keeps the form on the right row when an earlier row is deleted without confirm', () => {
+    withSecret();
+    const t = trip();
+    t.checklist = [{ id: 'a', text: 'A' }, { id: 'b', text: 'B' }, { id: 'c', text: 'C' }];
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    render(<Editor trip={t} storage={localStorage} />);
+    fireEvent.click(screen.getByRole('button', { name: `${e.edit} B` }));
+    fireEvent.click(screen.getByRole('button', { name: `${e.del} A` }));
+    expect(getDraft(localStorage)).toBeNull();
+    expect((screen.getByLabelText(e.f.text) as HTMLInputElement).value).toBe('B');
     confirm.mockRestore();
   });
 });

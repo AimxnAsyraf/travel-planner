@@ -1,4 +1,4 @@
-import Router, { Route } from 'preact-router';
+import Router from 'preact-router';
 import { useEffect, useState } from 'preact/hooks';
 import { loadTrip, type KV, type LoadResult } from '../sync/store';
 import type { Trip } from '../model/types';
@@ -23,7 +23,7 @@ const NAV = [
 
 interface AppProps { initial: LoadResult; url?: string; fetchFn?: typeof fetch; storage?: KV }
 
-const Empty = () => <div class="view empty">{ms.empty}</div>;
+const Empty = (_: { default?: boolean }) => <div class="view empty">{ms.empty}</div>;
 
 export function App({ initial, url, fetchFn = fetch, storage = localStorage }: AppProps) {
   const [state, setState] = useState<LoadResult>(initial);
@@ -38,7 +38,7 @@ export function App({ initial, url, fetchFn = fetch, storage = localStorage }: A
   }, []);
 
   const onPublished = (t: Trip) => setState({ trip: t, stale: false, cachedAt: new Date().toISOString() });
-  const editor = <Route path="/edit" component={() => <Editor trip={trip} storage={storage} fetchFn={fetchFn} onPublished={onPublished} />} />;
+  const editor = <Editor path="/edit" trip={trip} storage={storage} fetchFn={fetchFn} onPublished={onPublished} />;
 
   return (
     <div class="app">
@@ -49,20 +49,20 @@ export function App({ initial, url, fetchFn = fetch, storage = localStorage }: A
       )}
       {trip ? (
         <Router url={url}>
-          <Route path="/" component={() => <Overview trip={trip} />} />
-          <Route path="/hari/:date" component={(p: { date: string }) => <Day trip={trip} date={p.date} />} />
-          <Route path="/teksi/:date/:itemId" component={(p: { date: string; itemId: string }) => <TaxiCard trip={trip} date={p.date} itemId={p.itemId} />} />
-          <Route path="/tempahan" component={() => <Bookings trip={trip} />} />
-          <Route path="/bajet" component={() => <Budget trip={trip} />} />
-          <Route path="/senarai" component={() => <Lists trip={trip} />} />
-          <Route path="/kecemasan" component={() => <Emergency trip={trip} />} />
+          <Overview path="/" trip={trip} />
+          <Day path="/hari/:date" trip={trip} date="" />
+          <TaxiCard path="/teksi/:date/:itemId" trip={trip} date="" itemId="" />
+          <Bookings path="/tempahan" trip={trip} />
+          <Budget path="/bajet" trip={trip} />
+          <Lists path="/senarai" trip={trip} />
+          <Emergency path="/kecemasan" trip={trip} />
           {editor}
-          <Route default component={Placeholder} />
+          <Placeholder default />
         </Router>
       ) : (
         <Router url={url}>
           {editor}
-          <Route default component={Empty} />
+          <Empty default />
         </Router>
       )}
       <nav class="bottom-nav" aria-label={ms.nav.label}>

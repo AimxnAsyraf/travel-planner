@@ -1,4 +1,4 @@
-import { render, screen, within, cleanup, waitFor } from '@testing-library/preact';
+import { render, screen, within, cleanup, waitFor, fireEvent } from '@testing-library/preact';
 import { afterEach, describe, expect, it } from 'vitest';
 import { App } from '../../src/ui/App';
 import { Overview } from '../../src/ui/views/Overview';
@@ -40,6 +40,21 @@ describe('Overview', () => {
 
 const never = (() => new Promise<Response>(() => {})) as unknown as typeof fetch;
 const json = (b: unknown) => new Response(JSON.stringify(b), { status: 200 });
+
+describe('App editor stability', () => {
+  it('keeps an open form and typed value when the snapshot arrives', async () => {
+    const st = store();
+    st.setItem('publishSecret', 'k');
+    let resolve!: (r: Response) => void;
+    const f = (() => new Promise<Response>((r) => { resolve = r; })) as unknown as typeof fetch;
+    render(<App initial={{ trip: sampleTrip, stale: false }} fetchFn={f} storage={st} url="/edit" />);
+    fireEvent.click(screen.getByRole('button', { name: `${ms.editor.add} ${ms.editor.sections.checklist}` }));
+    fireEvent.input(screen.getByLabelText(ms.editor.f.text), { target: { value: 'separuh' } });
+    resolve(json({ ...sampleTrip, version: 2 }));
+    await waitFor(() => expect(st.getItem('trip')).toBeTruthy());
+    expect((screen.getByLabelText(ms.editor.f.text) as HTMLInputElement).value).toBe('separuh');
+  });
+});
 
 describe('App shell', () => {
   it('shows the stale banner', () => {

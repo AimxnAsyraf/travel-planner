@@ -31,10 +31,11 @@ function SecretGate({ onSave }: { onSave: (s: string) => void }) {
 
 export function Editor({ trip, storage = localStorage, fetchFn = fetch, onPublished }: Props) {
   const [secret, setSecret] = useState(() => storage.getItem(SECRET_KEY) ?? '');
-  const [draftExists, setDraftExists] = useState(() => getDraft(storage) !== null);
-  const [work, setWork] = useState<Trip | null>(() => getDraft(storage) ?? trip);
+  const [draft, setDraft] = useState<Trip | null>(() => getDraft(storage));
+  const [done, setDone] = useState(false);
+  const work = draft ?? trip;
 
-  const change = (t: Trip) => { saveDraft(storage, t); setWork(t); setDraftExists(true); };
+  const change = (t: Trip) => { saveDraft(storage, t); setDraft(t); setDone(false); };
   const set = <K extends keyof Trip>(k: K) => (v: Trip[K]) => work && change({ ...work, [k]: v });
   const storeSecret = (s: string) => { storage.setItem(SECRET_KEY, s); setSecret(s); };
 
@@ -42,34 +43,35 @@ export function Editor({ trip, storage = localStorage, fetchFn = fetch, onPublis
   if (!secret) return <div>{header}<div class="view"><SecretGate onSave={storeSecret} /></div></div>;
   if (!work) return <div>{header}<div class="view empty">{e.noTrip}</div></div>;
 
-  const published = (t: Trip) => { setWork(t); setDraftExists(false); onPublished?.(t); };
-  const discarded = () => { discardDraft(storage); setWork(trip); setDraftExists(false); };
+  const published = (t: Trip) => { setDraft(null); setDone(true); onPublished?.(t); };
+  const discarded = () => { discardDraft(storage); setDraft(null); };
   const s = e.sections;
   const nid = () => crypto.randomUUID();
 
   return (
     <div>
       {header}
-      {draftExists && <DraftBar draft={work} secret={secret} storage={storage} fetchFn={fetchFn} onPublished={published} onDiscarded={discarded} />}
+      {draft && <DraftBar draft={draft} secret={secret} storage={storage} fetchFn={fetchFn} onPublished={published} onDiscarded={discarded} onRebased={change} />}
+      {done && !draft && <div class="banner" role="status">{e.published}</div>}
       <div class="view">
         <button type="button" class="btn" onClick={() => { storage.removeItem(SECRET_KEY); setSecret(''); }}>{e.changeSecret}</button>
         <TripForm trip={work} onChange={change} />
-        <Section title={s.stops} items={work.stops} label={(x) => x.city} onChange={set('stops')}
+        <Section title={s.stops} items={work.stops} label={(x) => x.city} keyOf={(x) => x.id} onChange={set('stops')}
           blank={() => ({ id: nid(), city: '', from: todayInChina(new Date()), to: todayInChina(new Date()) })}
           form={(v, save, cancel) => <StopForm value={v} onSave={save} onCancel={cancel} />} />
         <DaysSection trip={work} onChange={set('days')} />
-        <Section title={s.bookings} items={work.bookings} label={(x) => x.title} onChange={set('bookings')}
+        <Section title={s.bookings} items={work.bookings} label={(x) => x.title} keyOf={(x) => x.id} onChange={set('bookings')}
           blank={() => ({ id: nid(), kind: 'lain' as const, title: '' })}
           form={(v, save, cancel) => <BookingForm value={v} onSave={save} onCancel={cancel} />} />
-        <Section title={s.expenses} items={work.expenses} label={(x) => x.title} onChange={set('expenses')}
+        <Section title={s.expenses} items={work.expenses} label={(x) => x.title} keyOf={(x) => x.id} onChange={set('expenses')}
           blank={() => ({ id: nid(), date: todayInChina(new Date()), title: '', amountFen: 0, paidBy: work.travellers[0]?.id ?? '' })}
           form={(v, save, cancel) => <ExpenseForm value={v} travellers={work.travellers} onSave={save} onCancel={cancel} />} />
         {(['checklist', 'packing'] as const).map((k) => (
-          <Section key={k} title={s[k]} items={work[k]} label={(x) => x.text} onChange={set(k)}
+          <Section key={k} title={s[k]} items={work[k]} label={(x) => x.text} keyOf={(x) => x.id} onChange={set(k)}
             blank={() => ({ id: nid(), text: '' })}
             form={(v, save, cancel) => <ListItemForm value={v} onSave={save} onCancel={cancel} />} />
         ))}
-        <Section title={s.emergency} items={work.emergency} label={(x) => x.label} onChange={set('emergency')}
+        <Section title={s.emergency} items={work.emergency} label={(x) => x.label} keyOf={(x) => x.id} onChange={set('emergency')}
           blank={() => ({ id: nid(), kind: 'hotel' as const, label: '', phone: '' })}
           form={(v, save, cancel) => <EmergencyForm value={v} onSave={save} onCancel={cancel} />} />
       </div>

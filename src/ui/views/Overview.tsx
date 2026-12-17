@@ -10,7 +10,7 @@ const at = (iso: string) => new Date(`${iso}T12:00:00+08:00`);
 export const formatDay = (iso: string) => dayFmt.format(at(iso));
 export const formatRange = (from: string, to: string) => `${rangeFmt.format(at(from))} – ${rangeFmt.format(at(to))}`;
 
-export function Overview({ trip, now = new Date() }: { trip: Trip; now?: Date }) {
+export function Overview({ trip, now = new Date() }: { trip: Trip; now?: Date; path?: string }) {
   const today = todayInChina(now);
   return (
     <div>

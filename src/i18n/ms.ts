@@ -89,6 +89,8 @@ export const ms = {
     discard: 'Buang draf',
     confirmDiscard: 'Buang semua perubahan draf?',
     published: 'Diterbitkan',
+    confirmDelete: 'Padam item ini?',
+    rebase: 'Guna draf ini atas versi terkini',
     invalid: 'Data tidak sah',
     badAmount: 'Jumlah tidak sah (contoh: 12.50)',
     edit: 'Ubah',
