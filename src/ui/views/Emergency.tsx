@@ -15,14 +15,14 @@ const tel = (p: string) => `tel:${p.replace(/\s+/g, '')}`;
 export function Emergency({ trip }: { trip: Trip; path?: string }) {
   return (
     <div>
-      <header class="app-header"><h1>{ms.emergency.title}</h1></header>
+      <header class="page-head"><h1 class="page-title">{ms.emergency.title}</h1></header>
       <div class="view">
         <section>
           <h2 class="stop-head">{ms.emergency.builtin}</h2>
           {BUILT_IN.map((r) => (
-            <article class="item" key={r.phone}>
+            <article class="item contact" key={r.phone}>
               <strong>{r.label}</strong>{' '}
-              <a class="btn" href={tel(r.phone)}>{r.phone}</a>
+              <a class="btn btn-primary" href={tel(r.phone)}>{r.phone}</a>
             </article>
           ))}
         </section>
@@ -34,9 +34,9 @@ export function Emergency({ trip }: { trip: Trip; path?: string }) {
             <section key={kind}>
               <h2 class="stop-head">{ms.emergency.kinds[kind]}</h2>
               {rows.map((c) => (
-                <article class="item" key={c.id}>
+                <article class="item contact" key={c.id}>
                   <strong>{c.label}</strong>{' '}
-                  <a class="btn" href={tel(c.phone)}>{c.phone}</a>
+                  <a class="btn btn-primary" href={tel(c.phone)}>{c.phone}</a>
                   {c.address && (
                     <div>
                       <div>{c.address}</div>

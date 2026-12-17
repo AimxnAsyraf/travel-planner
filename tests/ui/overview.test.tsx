@@ -46,6 +46,29 @@ describe('Overview', () => {
     expect(document.querySelector('.day-row.today')!.getAttribute('href')).toBe('/hari/2027-01-11');
   });
 
+  it('summarises each day with its first item, time and count', () => {
+    render(<Overview trip={sampleTrip} now={new Date('2026-12-01T00:00:00Z')} />);
+    const row = document.querySelector('a.day-row[href="/hari/2027-01-10"]') as HTMLElement;
+    expect(row.textContent).toContain('Daftar masuk hotel');
+    expect(row.textContent).toContain('14:00');
+    expect(row.textContent).toContain(ms.overview.items(2));
+    expect(row.textContent).toContain('10');
+  });
+
+  it('counts down before the trip and numbers the day during it', () => {
+    const { unmount } = render(<Overview trip={sampleTrip} now={new Date('2026-12-01T00:00:00Z')} />);
+    expect(screen.getByText(ms.overview.before(40))).toBeTruthy();
+    unmount();
+    render(<Overview trip={sampleTrip} now={new Date('2027-01-11T04:00:00Z')} />);
+    expect(screen.getByText(ms.overview.during(2, 4))).toBeTruthy();
+    expect(document.querySelector('.day-row.today')!.textContent).toContain(ms.overview.today);
+  });
+
+  it('shows trip stats under the title', () => {
+    render(<Overview trip={sampleTrip} now={new Date('2026-12-01T00:00:00Z')} />);
+    expect(screen.getByText(ms.overview.stats(2, 3, 4))).toBeTruthy();
+  });
+
   it('highlights nothing outside the trip', () => {
     render(<Overview trip={sampleTrip} now={new Date('2026-12-01T00:00:00Z')} />);
     expect(document.querySelectorAll('.today')).toHaveLength(0);
@@ -85,6 +108,19 @@ describe('App shell', () => {
       expect(within(nav).getByText(l)).toBeTruthy();
     }
     expect(within(nav).queryByText('Edit')).toBeNull();
+  });
+
+  it('marks the current page in the bottom nav', () => {
+    render(<App initial={{ trip: sampleTrip, stale: false }} fetchFn={never} storage={store()} url="/tempahan" />);
+    const nav = screen.getByRole('navigation');
+    const current = nav.querySelectorAll('[aria-current="page"]');
+    expect(current).toHaveLength(1);
+    expect(current[0].textContent).toContain('Tempahan');
+  });
+
+  it('marks Perjalanan current on a day page', () => {
+    render(<App initial={{ trip: sampleTrip, stale: false }} fetchFn={never} storage={store()} url="/hari/2027-01-10" />);
+    expect(screen.getByRole('navigation').querySelector('[aria-current="page"]')!.textContent).toContain('Perjalanan');
   });
 
   it('shows an empty state when there is no trip', async () => {

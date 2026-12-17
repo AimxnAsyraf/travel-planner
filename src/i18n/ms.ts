@@ -17,6 +17,12 @@ export const ms = {
   overview: {
     title: 'Gambaran Perjalanan',
     items: (n: number) => `${n} aktiviti`,
+    people: (n: number) => `${n} orang`,
+    stats: (stops: number, days: number, items: number) => `${stops} hentian · ${days} hari · ${items} aktiviti`,
+    before: (n: number) => `${n} hari lagi`,
+    during: (day: number, of: number) => `Hari ${day} / ${of}`,
+    after: 'Perjalanan selesai',
+    today: 'Hari ini',
   },
   day: {
     openAmap: 'Buka di Amap',
@@ -24,6 +30,7 @@ export const ms = {
     viewBooking: 'Lihat tempahan',
     notFound: 'Hari atau aktiviti tidak ditemui.',
     back: 'Kembali',
+    allDays: 'Semua hari',
   },
   taxi: {
     back: 'Kembali ke hari',

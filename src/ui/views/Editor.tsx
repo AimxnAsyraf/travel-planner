@@ -40,7 +40,7 @@ export function Editor({ trip, storage = localStorage, fetchFn = fetch, onPublis
   const set = <K extends keyof Trip>(k: K) => (v: Trip[K]) => work && change({ ...work, [k]: v });
   const storeSecret = (s: string) => { storage.setItem(SECRET_KEY, s); setSecret(s); };
 
-  const header = <header class="app-header"><h1>{e.title}</h1></header>;
+  const header = <header class="page-head"><h1 class="page-title">{e.title}</h1></header>;
   if (!secret) return <div>{header}<div class="view"><SecretGate onSave={storeSecret} /></div></div>;
   if (!work) return <div>{header}<div class="view empty">{e.noTrip}</div></div>;
 

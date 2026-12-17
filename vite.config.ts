@@ -11,13 +11,13 @@ export default defineConfig({
       manifest: {
         name: 'Perjalanan Chengdu',
         short_name: 'Chengdu',
-        theme_color: '#C8102E',
-        background_color: '#FBF6EE',
+        theme_color: '#F7F1E7',
+        background_color: '#F7F1E7',
         display: 'standalone',
         icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html}'],
+        globPatterns: ['**/*.{js,css,html,woff2}'],
         navigateFallbackDenylist: [/^\/api\//],
       },
     }),
