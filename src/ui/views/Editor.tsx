@@ -33,6 +33,7 @@ export function Editor({ trip, storage = localStorage, fetchFn = fetch, onPublis
   const [secret, setSecret] = useState(() => storage.getItem(SECRET_KEY) ?? '');
   const [draft, setDraft] = useState<Trip | null>(() => getDraft(storage));
   const [done, setDone] = useState(false);
+  const [busy, setBusy] = useState(false);
   const work = draft ?? trip;
 
   const change = (t: Trip) => { saveDraft(storage, t); setDraft(t); setDone(false); };
@@ -51,9 +52,11 @@ export function Editor({ trip, storage = localStorage, fetchFn = fetch, onPublis
   return (
     <div>
       {header}
-      {draft && <DraftBar draft={draft} secret={secret} storage={storage} fetchFn={fetchFn} onPublished={published} onDiscarded={discarded} onRebased={change} />}
+      {draft && <DraftBar draft={draft} secret={secret} storage={storage} fetchFn={fetchFn} busy={busy} setBusy={setBusy} onPublished={published} onDiscarded={discarded} onRebased={change} />}
       {done && !draft && <div class="banner" role="status">{e.published}</div>}
       <div class="view">
+        {/* Locked while publishing/rebasing so no edit is made to a draft that is about to be replaced. */}
+        <fieldset class="editor-lock" disabled={busy}>
         <button type="button" class="btn" onClick={() => { storage.removeItem(SECRET_KEY); setSecret(''); }}>{e.changeSecret}</button>
         <TripForm trip={work} onChange={change} />
         <Section title={s.stops} items={work.stops} label={(x) => x.city} keyOf={(x) => x.id} onChange={set('stops')}
@@ -74,6 +77,7 @@ export function Editor({ trip, storage = localStorage, fetchFn = fetch, onPublis
         <Section title={s.emergency} items={work.emergency} label={(x) => x.label} keyOf={(x) => x.id} onChange={set('emergency')}
           blank={() => ({ id: nid(), kind: 'hotel' as const, label: '', phone: '' })}
           form={(v, save, cancel) => <EmergencyForm value={v} onSave={save} onCancel={cancel} />} />
+        </fieldset>
       </div>
     </div>
   );

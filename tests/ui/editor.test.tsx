@@ -217,3 +217,57 @@ describe('Section row identity', () => {
     confirm.mockRestore();
   });
 });
+
+describe('Day dates are unique (I2)', () => {
+  it('refuses a date already used by another day, keeps editing its own date', () => {
+    withSecret();
+    render(<Editor trip={trip()} storage={localStorage} />);
+    fireEvent.click(screen.getByRole('button', { name: `${e.edit} 2027-01-11` }));
+    fireEvent.input(screen.getByLabelText(e.f.date), { target: { value: '2027-01-10' } });
+    fireEvent.click(screen.getByRole('button', { name: e.save }));
+    expect(screen.getByText(e.dupDate)).toBeTruthy();
+    expect(getDraft(localStorage)).toBeNull();
+    fireEvent.input(screen.getByLabelText(e.f.date), { target: { value: '2027-01-11' } });
+    fireEvent.click(screen.getByRole('button', { name: e.save }));
+    expect(screen.queryByText(e.dupDate)).toBeNull();
+    expect(getDraft(localStorage)!.days.map((d) => d.date)).toEqual(['2027-01-10', '2027-01-11', '2027-01-13']);
+  });
+
+  it('refuses a new day on an existing date', () => {
+    withSecret();
+    render(<Editor trip={trip()} storage={localStorage} />);
+    fireEvent.click(screen.getByRole('button', { name: `${e.add} ${e.sections.days}` }));
+    fireEvent.input(screen.getByLabelText(e.f.date), { target: { value: '2027-01-13' } });
+    fireEvent.click(screen.getByRole('button', { name: e.save }));
+    expect(screen.getByText(e.dupDate)).toBeTruthy();
+    expect(getDraft(localStorage)).toBeNull();
+    fireEvent.input(screen.getByLabelText(e.f.date), { target: { value: '2027-01-12' } });
+    fireEvent.click(screen.getByRole('button', { name: e.save }));
+    expect(getDraft(localStorage)!.days.map((d) => d.date)).toContain('2027-01-12');
+  });
+});
+
+describe('Editing is locked while publishing (I3)', () => {
+  it('disables every form control until the publish settles, then re-enables', async () => {
+    withSecret();
+    let resolve!: (r: Response) => void;
+    const f = vi.fn(() => new Promise<Response>((r) => { resolve = r; })) as unknown as typeof fetch;
+    render(<Editor trip={trip()} storage={localStorage} fetchFn={f} />);
+    await addChecklist('Beli eSIM');
+    fireEvent.click(screen.getByRole('button', { name: `${e.edit} Pasang eSIM` }));
+    fireEvent.click(screen.getByRole('button', { name: e.publish }));
+    await waitFor(() => expect((f as any).mock.calls).toHaveLength(1));
+    const lockable = [
+      screen.getByLabelText(e.f.text),
+      screen.getByRole('button', { name: e.save }),
+      screen.getByRole('button', { name: e.changeSecret }),
+      screen.getByRole('button', { name: `${e.add} ${e.sections.stops}` }),
+      screen.getByRole('button', { name: `${e.del} Beli eSIM` }),
+    ];
+    for (const el of lockable) expect(el.matches(':disabled'), el.outerHTML).toBe(true);
+    expect(screen.getByRole('button', { name: e.publish }).matches(':disabled')).toBe(true);
+    resolve(res(401));
+    await screen.findByText(e.errors.auth);
+    for (const el of lockable) expect(el.matches(':disabled'), el.outerHTML).toBe(false);
+  });
+});

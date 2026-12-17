@@ -93,6 +93,7 @@ export const ms = {
     rebase: 'Guna draf ini atas versi terkini',
     invalid: 'Data tidak sah',
     badAmount: 'Jumlah tidak sah (contoh: 12.50)',
+    dupDate: 'Tarikh ini sudah ada',
     edit: 'Ubah',
     del: 'Padam',
     add: 'Tambah',

@@ -10,8 +10,14 @@ const f = ms.editor.f;
 
 function DayForm({ value, trip, onSave, onCancel }: { value: Day; trip: Trip; onSave: (v: Day) => void; onCancel: () => void }) {
   const [v, setV] = useState(value);
+  const [error, setError] = useState<string | undefined>();
+  // `value` is the row's own object when editing and a fresh blank when adding, so identity tells "other days" apart.
+  const save = () => {
+    if (trip.days.some((d) => d !== value && d.date === v.date)) return setError(ms.editor.dupDate);
+    onSave(v);
+  };
   return (
-    <Form onSave={() => onSave(v)} onCancel={onCancel}>
+    <Form onSave={save} onCancel={onCancel} error={error}>
       <Field label={f.date} type="date" value={v.date} onInput={(x) => setV({ ...v, date: x })} />
       <Select label={f.stop} value={v.stopId} options={trip.stops.map((s) => [s.id, s.city])} onChange={(x) => setV({ ...v, stopId: x })} />
     </Form>

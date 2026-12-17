@@ -6,13 +6,17 @@ import { ms } from '../../i18n/ms';
 
 const e = ms.editor;
 
-interface Props { draft: Trip; secret: string; storage: KV; fetchFn: typeof fetch; onPublished: (t: Trip) => void; onDiscarded: () => void; onRebased: (t: Trip) => void }
+interface Props {
+  draft: Trip; secret: string; storage: KV; fetchFn: typeof fetch;
+  /** Owned by the Editor so it can lock all editing while a request is in flight. */
+  busy: boolean; setBusy: (b: boolean) => void;
+  onPublished: (t: Trip) => void; onDiscarded: () => void; onRebased: (t: Trip) => void;
+}
 
-export function DraftBar({ draft, secret, storage, fetchFn, onPublished, onDiscarded, onRebased }: Props) {
+export function DraftBar({ draft, secret, storage, fetchFn, busy, setBusy, onPublished, onDiscarded, onRebased }: Props) {
   const [message, setMessage] = useState<string | null>(null);
   const [errors, setErrors] = useState<string[]>([]);
   const [conflict, setConflict] = useState(false);
-  const [busy, setBusy] = useState(false);
 
   const fail = (msg: string | null, list: string[] = [], c = false) => { setMessage(msg); setErrors(list); setConflict(c); };
 
