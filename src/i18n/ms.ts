@@ -24,6 +24,34 @@ export const ms = {
   taxi: {
     back: 'Kembali ke hari',
   },
+  bookings: {
+    title: 'Tempahan',
+    empty: 'Tiada tempahan lagi.',
+    copy: 'Salin',
+    copied: 'Disalin',
+    ref: 'Rujukan',
+    openLink: 'Buka pautan',
+    kinds: {
+      penerbangan: 'Penerbangan',
+      'kereta-api': 'Kereta Api',
+      hotel: 'Hotel',
+      tiket: 'Tiket',
+      lain: 'Lain-lain',
+    },
+  },
+  emergency: {
+    title: 'Kecemasan',
+    builtin: 'Nombor kecemasan China',
+    police: 'Polis',
+    fire: 'Bomba',
+    ambulance: 'Ambulans',
+    empty: 'Tiada kenalan kecemasan lagi.',
+    kinds: {
+      hotel: 'Hotel',
+      kedutaan: 'Kedutaan',
+      perkhidmatan: 'Perkhidmatan',
+    },
+  },
   offline: {
     banner: 'Kemas kini terakhir:',
   },
