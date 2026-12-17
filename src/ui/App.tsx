@@ -13,14 +13,23 @@ import { Lists } from './views/Lists';
 import { Placeholder } from './views/Placeholder';
 import { Editor } from './views/Editor';
 import { ErrorBoundary } from './ErrorBoundary';
+import { NavIcon, type NavIconName } from './icons';
 
-const NAV = [
-  { href: '/', label: ms.nav.trip },
-  { href: '/tempahan', label: ms.nav.bookings },
-  { href: '/bajet', label: ms.nav.budget },
-  { href: '/senarai', label: ms.nav.lists },
-  { href: '/kecemasan', label: ms.nav.emergency },
+const NAV: { href: string; label: string; icon: NavIconName }[] = [
+  { href: '/', label: ms.nav.trip, icon: 'trip' },
+  { href: '/tempahan', label: ms.nav.bookings, icon: 'bookings' },
+  { href: '/bajet', label: ms.nav.budget, icon: 'budget' },
+  { href: '/senarai', label: ms.nav.lists, icon: 'lists' },
+  { href: '/kecemasan', label: ms.nav.emergency, icon: 'emergency' },
 ];
+
+/** Which nav entry a path belongs to: day and taxi pages sit under Perjalanan, booking taxi cards under Tempahan. */
+export function navFor(path: string): string | null {
+  const p = path.split(/[?#]/)[0];
+  if (p === '/' || p.startsWith('/hari/') || p.startsWith('/teksi/')) return '/';
+  if (p.startsWith('/kad-teksi/')) return '/tempahan';
+  return NAV.find((n) => n.href !== '/' && (p === n.href || p.startsWith(`${n.href}/`)))?.href ?? null;
+}
 
 interface AppProps { initial: LoadResult; url?: string; fetchFn?: typeof fetch; storage?: KV }
 
@@ -41,6 +50,8 @@ export function App(props: AppProps) {
 function AppContent({ initial, url, fetchFn = fetch, storage = localStorage }: AppProps) {
   const [state, setState] = useState<LoadResult>(initial);
   const [loading, setLoading] = useState(true);
+  const [path, setPath] = useState(url ?? (typeof location !== 'undefined' ? location.pathname : '/'));
+  const onRoute = (e: { url: string }) => setPath(e.url);
   const live = useRef(true);
   const { trip, stale, cachedAt } = state;
 
@@ -70,7 +81,7 @@ function AppContent({ initial, url, fetchFn = fetch, storage = localStorage }: A
         </div>
       )}
       {trip ? (
-        <Router url={url}>
+        <Router url={url} onChange={onRoute}>
           <Overview path="/" trip={trip} />
           <Day path="/hari/:date" trip={trip} date="" />
           <TaxiCard path="/teksi/:date/:itemId" trip={trip} date="" itemId="" />
@@ -83,13 +94,18 @@ function AppContent({ initial, url, fetchFn = fetch, storage = localStorage }: A
           <Placeholder default />
         </Router>
       ) : (
-        <Router url={url}>
+        <Router url={url} onChange={onRoute}>
           {editor}
           <Empty default loading={loading} onRetry={refresh} />
         </Router>
       )}
       <nav class="bottom-nav" aria-label={ms.nav.label}>
-        {NAV.map((n) => <a key={n.href} href={n.href}>{n.label}</a>)}
+        {NAV.map((n) => (
+          <a key={n.href} href={n.href} aria-current={navFor(path) === n.href ? 'page' : undefined}>
+            <NavIcon name={n.icon} />
+            <span>{n.label}</span>
+          </a>
+        ))}
       </nav>
     </div>
   );

@@ -51,7 +51,7 @@ export function Bookings({ trip }: { trip: Trip; path?: string }) {
 
   return (
     <div>
-      <header class="app-header"><h1>{ms.bookings.title}</h1></header>
+      <header class="page-head"><h1 class="page-title">{ms.bookings.title}</h1></header>
       <div class="view">
         {groups.length === 0 && <div class="empty">{ms.bookings.empty}</div>}
         {groups.map((g) => (

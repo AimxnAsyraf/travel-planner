@@ -30,7 +30,7 @@ export function Lists({ trip, storage = localStorage }: Props) {
 
   return (
     <div>
-      <header class="app-header"><h1>{ms.lists.title}</h1></header>
+      <header class="page-head"><h1 class="page-title">{ms.lists.title}</h1></header>
       <div class="view">
         <div class="tabs" role="tablist">
           {(['checklist', 'packing'] as const).map((n) => (

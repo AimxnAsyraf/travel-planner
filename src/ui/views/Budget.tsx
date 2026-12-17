@@ -35,7 +35,7 @@ export function Budget({ trip, fetchLive = defaultFetch, storage = localStorage,
 
   return (
     <div>
-      <header class="app-header"><h1>{ms.budget.title}</h1></header>
+      <header class="page-head"><h1 class="page-title">{ms.budget.title}</h1></header>
       <div class="view">
         {trip.expenses.length === 0 && <div class="empty">{ms.budget.empty}</div>}
         <section>

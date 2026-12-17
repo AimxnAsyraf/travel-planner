@@ -26,6 +26,14 @@ describe('Day', () => {
     expect(screen.getByText('成都酒店')).toBeTruthy();
   });
 
+  it('has a back link to all days and the date as the page heading', () => {
+    render(<Day trip={sampleTrip} date="2027-01-10" />);
+    expect(screen.getByRole('link', { name: ms.day.allDays }).getAttribute('href')).toBe('/');
+    const h1 = screen.getByRole('heading', { level: 1 });
+    expect(h1.textContent).toContain('10');
+    expect(document.querySelector('.page-head .kicker')!.textContent).toBe('Chengdu 成都');
+  });
+
   it('keeps line breaks in notes', () => {
     const trip = structuredClone(sampleTrip);
     trip.days[0].items[0].notes = 'Naik di: A\nTurun di: B';
