@@ -5,11 +5,11 @@ import { sampleTrip } from '../../src/model/sample';
 
 class FakeKV {
   store = new Map<string, string>();
+  opts = new Map<string, unknown>();
   async get(k: string) { return this.store.get(k) ?? null; }
-  async put(k: string, v: string) { this.store.set(k, v); }
+  async put(k: string, v: string, o?: unknown) { this.store.set(k, v); this.opts.set(k, o); }
 }
 
-const SECRET = 's3cret';
 let kv: FakeKV;
 let assets: { fetch: Mock<(req: Request) => Promise<Response>> };
 let env: Env;
@@ -17,10 +17,10 @@ let upstream: ReturnType<typeof vi.fn>;
 
 const call = (path: string, init?: RequestInit) =>
   worker.fetch(new Request(`https://x.test${path}`, init), env);
-const put = (body: unknown, token: string | null = SECRET) =>
+const put = (body: unknown) =>
   call('/api/snapshot', {
     method: 'PUT',
-    headers: { ...(token ? { authorization: `Bearer ${token}` } : {}), 'content-type': 'application/json' },
+    headers: { 'content-type': 'application/json' },
     body: typeof body === 'string' ? body : JSON.stringify(body),
   });
 const fxOk = () =>
@@ -31,7 +31,7 @@ beforeEach(() => {
   vi.setSystemTime(new Date('2026-12-17T00:00:00Z'));
   kv = new FakeKV();
   assets = { fetch: vi.fn(async (_req: Request) => new Response('asset')) };
-  env = { TRIP: kv, ASSETS: assets, PUBLISH_SECRET: SECRET };
+  env = { TRIP: kv, ASSETS: assets };
   upstream = vi.fn(async () => fxOk());
   vi.stubGlobal('fetch', upstream);
 });
@@ -47,11 +47,25 @@ describe('snapshot', () => {
     expect(r.headers.get('cache-control')).toBe('no-store');
   });
 
-  it('PUT 401 for wrong, missing, or unset secret', async () => {
-    expect((await put({ baseVersion: 0, trip: sampleTrip }, 'nope')).status).toBe(401);
-    expect((await put({ baseVersion: 0, trip: sampleTrip }, null)).status).toBe(401);
-    env.PUBLISH_SECRET = '';
-    expect((await put({ baseVersion: 0, trip: sampleTrip }, '')).status).toBe(401);
+  it('PUT needs no key: anyone with the link can publish', async () => {
+    expect((await put({ baseVersion: 0, trip: sampleTrip })).status).toBe(200);
+  });
+
+  it('keeps the replaced snapshot as history for 90 days', async () => {
+    await put({ baseVersion: 0, trip: sampleTrip });
+    expect([...kv.store.keys()].some((k) => k.startsWith('history:'))).toBe(false);
+    const first = kv.store.get('snapshot');
+    await put({ baseVersion: 1, trip: { ...sampleTrip, title: 'Baharu' } });
+    expect(kv.store.get('history:1')).toBe(first);
+    expect(kv.opts.get('history:1')).toEqual({ expirationTtl: 90 * 24 * 60 * 60 });
+    expect(JSON.parse(kv.store.get('snapshot')!).title).toBe('Baharu');
+  });
+
+  it('writes no history when the publish is rejected', async () => {
+    await put({ baseVersion: 0, trip: sampleTrip });
+    await put({ baseVersion: 0, trip: sampleTrip }); // stale base: 409
+    await put({ baseVersion: 1, trip: { ...sampleTrip, title: '' } }); // invalid: 422
+    expect([...kv.store.keys()].filter((k) => k.startsWith('history:'))).toEqual([]);
   });
 
   it('PUT 400 for bad body', async () => {

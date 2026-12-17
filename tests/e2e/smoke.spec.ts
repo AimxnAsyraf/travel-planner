@@ -4,7 +4,6 @@ import { expect, test } from '@playwright/test';
 test.beforeAll(async ({ request }) => {
   const trip = JSON.parse(readFileSync('data/trip.seed.json', 'utf8'));
   const res = await request.put('/api/snapshot', {
-    headers: { authorization: 'Bearer dev-secret' },
     data: { baseVersion: 0, trip },
   });
   expect([200, 409]).toContain(res.status());

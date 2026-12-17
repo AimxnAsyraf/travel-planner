@@ -11,7 +11,6 @@ beforeEach(() => localStorage.clear());
 
 const e = ms.editor;
 const trip = (): Trip => structuredClone(sampleTrip);
-const withSecret = () => localStorage.setItem('publishSecret', 'rahsia');
 const res = (status: number, body?: unknown) => new Response(body === undefined ? null : JSON.stringify(body), { status });
 const fx = (r: Response | Error) => vi.fn(async () => { if (r instanceof Error) throw r; return r; }) as unknown as typeof fetch;
 
@@ -22,25 +21,18 @@ async function addChecklist(text: string) {
 }
 
 describe('Editor gate and empty states', () => {
-  it('asks for the publish secret and stores it trimmed', () => {
+  it('opens straight into editing with no key prompt', () => {
     render(<Editor trip={trip()} storage={localStorage} />);
-    fireEvent.input(screen.getByLabelText(e.secretLabel), { target: { value: '  kunci  ' } });
-    fireEvent.click(screen.getByRole('button', { name: e.save }));
-    expect(localStorage.getItem('publishSecret')).toBe('kunci');
-    expect(screen.queryByLabelText(e.secretLabel)).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: e.changeSecret }));
-    expect(localStorage.getItem('publishSecret')).toBeNull();
-    expect(screen.getByLabelText(e.secretLabel)).toBeTruthy();
+    expect(screen.queryByLabelText(/kunci/i)).toBeNull();
+    expect(screen.getByRole('button', { name: `${e.add} ${e.sections.stops}` })).toBeTruthy();
   });
 
   it('shows the no-trip message when nothing is published or drafted', () => {
-    withSecret();
     render(<Editor trip={null} storage={localStorage} />);
     expect(screen.getByText(e.noTrip)).toBeTruthy();
   });
 
   it('edits an existing draft even with no published trip', () => {
-    withSecret();
     saveDraft(localStorage, trip());
     render(<Editor trip={null} storage={localStorage} />);
     expect(screen.getByText(e.draftBar)).toBeTruthy();
@@ -49,7 +41,6 @@ describe('Editor gate and empty states', () => {
 
 describe('Editor drafting', () => {
   it('adding a checklist item creates a draft and shows it', async () => {
-    withSecret();
     render(<Editor trip={trip()} storage={localStorage} />);
     expect(getDraft(localStorage)).toBeNull();
     expect(screen.queryByText(e.draftBar)).toBeNull();
@@ -60,7 +51,6 @@ describe('Editor drafting', () => {
   });
 
   it('adds a day item with a place through nested forms', () => {
-    withSecret();
     render(<Editor trip={trip()} storage={localStorage} />);
     const day = screen.getByText('2027-01-10').closest('.item') as HTMLElement;
     fireEvent.click(within(day).getByRole('button', { name: `${e.add} ${e.items}` }));
@@ -75,7 +65,6 @@ describe('Editor drafting', () => {
   });
 
   it('edits notes in a multi-line field that keeps line breaks', () => {
-    withSecret();
     render(<Editor trip={trip()} storage={localStorage} />);
     const day = screen.getByText('2027-01-10').closest('.item') as HTMLElement;
     fireEvent.click(within(day).getByRole('button', { name: `${e.add} ${e.items}` }));
@@ -88,7 +77,6 @@ describe('Editor drafting', () => {
   });
 
   it('rejects a bad expense amount and saves a good one', () => {
-    withSecret();
     const t = trip();
     t.expenses = [{ id: 'x1', date: '2027-01-10', title: 'Makan malam', amountFen: 12050, paidBy: 't1' }];
     render(<Editor trip={t} storage={localStorage} />);
@@ -106,7 +94,6 @@ describe('Editor drafting', () => {
 
 describe('Draft bar', () => {
   const setup = async (fetchFn: typeof fetch, onPublished = vi.fn()) => {
-    withSecret();
     render(<Editor trip={trip()} storage={localStorage} fetchFn={fetchFn} onPublished={onPublished} />);
     await addChecklist('Beli eSIM');
     return onPublished;
@@ -211,7 +198,6 @@ describe('Draft bar', () => {
 
 describe('Section row identity', () => {
   it('deleting a row above an open form does not corrupt the others', () => {
-    withSecret();
     const t = trip();
     t.checklist = [{ id: 'a', text: 'A' }, { id: 'b', text: 'B' }, { id: 'c', text: 'C' }];
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
@@ -226,7 +212,6 @@ describe('Section row identity', () => {
   });
 
   it('keeps the form on the right row when an earlier row is deleted without confirm', () => {
-    withSecret();
     const t = trip();
     t.checklist = [{ id: 'a', text: 'A' }, { id: 'b', text: 'B' }, { id: 'c', text: 'C' }];
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
@@ -241,7 +226,6 @@ describe('Section row identity', () => {
 
 describe('Day dates are unique (I2)', () => {
   it('refuses a date already used by another day, keeps editing its own date', () => {
-    withSecret();
     render(<Editor trip={trip()} storage={localStorage} />);
     fireEvent.click(screen.getByRole('button', { name: `${e.edit} 2027-01-11` }));
     fireEvent.input(screen.getByLabelText(e.f.date), { target: { value: '2027-01-10' } });
@@ -255,7 +239,6 @@ describe('Day dates are unique (I2)', () => {
   });
 
   it('refuses a new day on an existing date', () => {
-    withSecret();
     render(<Editor trip={trip()} storage={localStorage} />);
     fireEvent.click(screen.getByRole('button', { name: `${e.add} ${e.sections.days}` }));
     fireEvent.input(screen.getByLabelText(e.f.date), { target: { value: '2027-01-13' } });
@@ -270,7 +253,6 @@ describe('Day dates are unique (I2)', () => {
 
 describe('Editing is locked while publishing (I3)', () => {
   it('disables every form control until the publish settles, then re-enables', async () => {
-    withSecret();
     let resolve!: (r: Response) => void;
     const f = vi.fn(() => new Promise<Response>((r) => { resolve = r; })) as unknown as typeof fetch;
     render(<Editor trip={trip()} storage={localStorage} fetchFn={f} />);
@@ -281,7 +263,6 @@ describe('Editing is locked while publishing (I3)', () => {
     const lockable = [
       screen.getByLabelText(e.f.text),
       screen.getByRole('button', { name: e.save }),
-      screen.getByRole('button', { name: e.changeSecret }),
       screen.getByRole('button', { name: `${e.add} ${e.sections.stops}` }),
       screen.getByRole('button', { name: `${e.del} Beli eSIM` }),
     ];

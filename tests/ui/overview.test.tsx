@@ -86,7 +86,6 @@ const json = (b: unknown) => new Response(JSON.stringify(b), { status: 200 });
 describe('App editor stability', () => {
   it('keeps an open form and typed value when the snapshot arrives', async () => {
     const st = store();
-    st.setItem('publishSecret', 'k');
     let resolve!: (r: Response) => void;
     const f = (() => new Promise<Response>((r) => { resolve = r; })) as unknown as typeof fetch;
     render(<App initial={{ trip: sampleTrip, stale: false }} fetchFn={f} storage={st} url="/edit" />);

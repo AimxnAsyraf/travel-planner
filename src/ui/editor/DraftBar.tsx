@@ -7,13 +7,13 @@ import { ms } from '../../i18n/ms';
 const e = ms.editor;
 
 interface Props {
-  draft: Trip; secret: string; storage: KV; fetchFn: typeof fetch;
+  draft: Trip; storage: KV; fetchFn: typeof fetch;
   /** Owned by the Editor so it can lock all editing while a request is in flight. */
   busy: boolean; setBusy: (b: boolean) => void;
   onPublished: (t: Trip) => void; onDiscarded: () => void; onRebased: (t: Trip) => void;
 }
 
-export function DraftBar({ draft, secret, storage, fetchFn, busy, setBusy, onPublished, onDiscarded, onRebased }: Props) {
+export function DraftBar({ draft, storage, fetchFn, busy, setBusy, onPublished, onDiscarded, onRebased }: Props) {
   const [message, setMessage] = useState<string | null>(null);
   const [errors, setErrors] = useState<string[]>([]);
   const [conflict, setConflict] = useState(false);
@@ -24,7 +24,7 @@ export function DraftBar({ draft, secret, storage, fetchFn, busy, setBusy, onPub
     const v = validateTrip(draft);
     if (!v.ok) return fail(e.invalid, v.errors);
     setBusy(true);
-    const r = await publish(fetchFn, storage, draft, secret);
+    const r = await publish(fetchFn, storage, draft);
     setBusy(false);
     if (r.ok) return onPublished(r.trip);
     if (r.reason === 'invalid') {
