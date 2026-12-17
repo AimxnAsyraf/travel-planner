@@ -23,6 +23,7 @@ export const ms = {
     during: (day: number, of: number) => `Hari ${day} / ${of}`,
     after: 'Perjalanan selesai',
     today: 'Hari ini',
+    edit: 'Sunting',
   },
   day: {
     openAmap: 'Buka di Amap',

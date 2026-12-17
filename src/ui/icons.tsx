@@ -34,6 +34,10 @@ export function Chevron() {
   return <svg {...line} class="chevron"><path d="M9 6l6 6-6 6" /></svg>;
 }
 
+export function Pencil() {
+  return <svg {...line} class="icon-sm"><path d="M4 20h4L19 9l-4-4L4 16z" /><path d="M13.5 6.5l4 4" /></svg>;
+}
+
 export function BackArrow() {
   return <svg {...line} class="icon-sm"><path d="M15 6l-6 6 6 6" /></svg>;
 }

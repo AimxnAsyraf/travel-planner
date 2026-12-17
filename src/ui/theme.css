@@ -69,6 +69,16 @@ button { touch-action: manipulation; }
   position: absolute; right: -10px; top: -10px; pointer-events: none;
   font-size: 112px; line-height: 1; font-weight: 700; color: var(--chili); opacity: .055;
 }
+.edit-link {
+  position: absolute; z-index: 1; top: 12px; right: 12px;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px;
+  border-radius: 999px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow);
+  color: var(--ink); font-size: .8125rem; font-weight: 600; text-decoration: none;
+  transition: border-color .15s ease, color .15s ease;
+}
+.edit-link:hover { border-color: var(--chili); color: var(--chili); }
+.edit-link:active { background: var(--sunk); }
+.hero { padding-top: 64px; }
 .hero-title { position: relative; margin: 10px 0 6px; font: 600 2.4rem/1.04 var(--serif); letter-spacing: -.02em; }
 .hero-sub { position: relative; margin: 0; color: var(--ink-2); font-size: .9rem; }
 .chips { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
