@@ -87,9 +87,10 @@ describe('App shell', () => {
     expect(within(nav).queryByText('Edit')).toBeNull();
   });
 
-  it('shows an empty state when there is no trip', () => {
-    render(<App initial={{ trip: null, stale: false }} fetchFn={never} storage={store()} url="/" />);
-    expect(screen.getByText(ms.empty)).toBeTruthy();
+  it('shows an empty state when there is no trip', async () => {
+    const notFound = (async () => new Response('', { status: 404 })) as unknown as typeof fetch;
+    render(<App initial={{ trip: null, stale: false }} fetchFn={notFound} storage={store()} url="/" />);
+    expect(await screen.findByText(ms.empty)).toBeTruthy();
   });
 
   it('renders a placeholder for unknown routes', () => {

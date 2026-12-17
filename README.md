@@ -54,6 +54,8 @@ SEED_URL=https://<your-worker>.workers.dev PUBLISH_SECRET=... npx tsx scripts/se
 
 Nota: `data/trip.seed.json` kini ialah data contoh. Gantikan dengan jadual sebenar anda sebelum menyemai.
 
+Nota koordinat: ambil longitud/latitud dari Amap (高德, sistem GCJ-02), bukan dari Google Maps. Koordinat dari sumber lain boleh tersasar beberapa ratus meter apabila dibuka di Amap.
+
 ## Pembangunan tempatan
 
 Salin `.dev.vars.example` ke `.dev.vars` (fail ini tidak di-commit), kemudian:
@@ -78,7 +80,11 @@ Ujian unit:
 npm test
 ```
 
-Ujian asap Playwright (bina, jalankan `wrangler dev`, uji mod luar talian):
+Ujian asap Playwright (bina, jalankan `wrangler dev`, uji mod luar talian). Ujian ini menerbitkan data dengan kunci `dev-secret`, jadi salin `.dev.vars.example` ke `.dev.vars` dahulu:
+
+```bash
+cp .dev.vars.example .dev.vars
+```
 
 ```bash
 npm run e2e

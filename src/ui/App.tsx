@@ -1,5 +1,5 @@
 import Router from 'preact-router';
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { loadTrip, type KV, type LoadResult } from '../sync/store';
 import type { Trip } from '../model/types';
 import { ms } from '../i18n/ms';
@@ -12,6 +12,7 @@ import { Budget } from './views/Budget';
 import { Lists } from './views/Lists';
 import { Placeholder } from './views/Placeholder';
 import { Editor } from './views/Editor';
+import { ErrorBoundary } from './ErrorBoundary';
 
 const NAV = [
   { href: '/', label: ms.nav.trip },
@@ -23,18 +24,39 @@ const NAV = [
 
 interface AppProps { initial: LoadResult; url?: string; fetchFn?: typeof fetch; storage?: KV }
 
-const Empty = (_: { default?: boolean }) => <div class="view empty">{ms.empty}</div>;
+function Empty({ loading, onRetry }: { loading: boolean; onRetry: () => void; default?: boolean }) {
+  if (loading) return <div class="view empty" role="status">{ms.loading}</div>;
+  return (
+    <div class="view empty">
+      <p>{ms.empty}</p>
+      <button type="button" class="btn" onClick={onRetry}>{ms.retry}</button>
+    </div>
+  );
+}
 
-export function App({ initial, url, fetchFn = fetch, storage = localStorage }: AppProps) {
+export function App(props: AppProps) {
+  return <ErrorBoundary><AppContent {...props} /></ErrorBoundary>;
+}
+
+function AppContent({ initial, url, fetchFn = fetch, storage = localStorage }: AppProps) {
   const [state, setState] = useState<LoadResult>(initial);
+  const [loading, setLoading] = useState(true);
+  const live = useRef(true);
   const { trip, stale, cachedAt } = state;
 
-  useEffect(() => {
-    let live = true;
+  const refresh = () => {
+    setLoading(true);
     loadTrip(fetchFn, storage).then((r) => {
-      if (live) setState((s) => (r.trip ? r : { ...s, stale: r.stale }));
+      if (!live.current) return;
+      setState((s) => (r.trip ? r : { ...s, stale: r.stale }));
+      setLoading(false);
     });
-    return () => { live = false; };
+  };
+
+  useEffect(() => {
+    live.current = true;
+    refresh();
+    return () => { live.current = false; };
   }, []);
 
   const onPublished = (t: Trip) => setState({ trip: t, stale: false, cachedAt: new Date().toISOString() });
@@ -63,7 +85,7 @@ export function App({ initial, url, fetchFn = fetch, storage = localStorage }: A
       ) : (
         <Router url={url}>
           {editor}
-          <Empty default />
+          <Empty default loading={loading} onRetry={refresh} />
         </Router>
       )}
       <nav class="bottom-nav" aria-label={ms.nav.label}>

@@ -88,8 +88,16 @@ export async function publish(fetchFn: typeof fetch, storage: KV, draft: Trip, s
   if (res.status === 401) return { ok: false, reason: 'auth' };
   if (res.status === 409) return { ok: false, reason: 'conflict', detail: await body() };
   if (res.status === 422) return { ok: false, reason: 'invalid', detail: (await body())?.errors };
+  // Server or gateway trouble is not the owner's data being wrong: treat it like no signal.
+  if (res.status >= 500) return { ok: false, reason: 'offline' };
   if (!res.ok) return { ok: false, reason: 'invalid', detail: res.status };
-  const v = validateTrip(await body());
+  let parsed: unknown;
+  try {
+    parsed = await res.json();
+  } catch {
+    return { ok: false, reason: 'offline' }; // e.g. a captive-portal HTML page
+  }
+  const v = validateTrip(parsed);
   if (!v.ok) return { ok: false, reason: 'invalid', detail: v.errors };
   writeCache(storage, v.trip);
   discardDraft(storage);

@@ -120,9 +120,17 @@ describe('Draft bar', () => {
   });
 
   it('shows the status for non-array invalid details', async () => {
+    await setup(fx(res(400)));
+    clickPublish();
+    await waitFor(() => expect(screen.getByText('400')).toBeTruthy());
+    expect(getDraft(localStorage)).not.toBeNull();
+  });
+
+  it('shows a server error (5xx) as the offline message (m4)', async () => {
     await setup(fx(res(500)));
     clickPublish();
-    await waitFor(() => expect(screen.getByText('500')).toBeTruthy());
+    expect(await screen.findByText(e.errors.offline)).toBeTruthy();
+    expect(screen.queryByText(e.invalid)).toBeNull();
     expect(getDraft(localStorage)).not.toBeNull();
   });
 

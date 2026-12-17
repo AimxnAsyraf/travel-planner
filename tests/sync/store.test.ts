@@ -118,6 +118,16 @@ describe('publish', () => {
     expect(JSON.parse(localStorage.getItem('trip')!)).toEqual(stored);
     expect(localStorage.getItem('tripCachedAt')).toBeTruthy();
   });
+  it.each([500, 502, 503])('%s -> offline, draft kept (m4)', async (status) => {
+    const r = await publish(fx(new Response('<html>Bad gateway</html>', { status })), localStorage, sampleTrip, 's');
+    expect(r).toEqual({ ok: false, reason: 'offline' });
+    expect(getDraft(localStorage)).toEqual(sampleTrip);
+  });
+  it('unparseable 200 body (captive portal) -> offline, draft kept (m4)', async () => {
+    const r = await publish(fx(new Response('<html>login</html>', { status: 200 })), localStorage, sampleTrip, 's');
+    expect(r).toEqual({ ok: false, reason: 'offline' });
+    expect(getDraft(localStorage)).toEqual(sampleTrip);
+  });
   it('invalid 200 body keeps draft', async () => {
     const r = await publish(fx(json({ nope: 1 })), localStorage, sampleTrip, 's');
     expect(r.ok).toBe(false);

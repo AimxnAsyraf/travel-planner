@@ -2,6 +2,10 @@ export const ms = {
   noChineseName: 'Tiada nama Cina — tunjuk alamat kepada pemandu',
   empty: 'Belum ada jadual diterbitkan. Buka pautan ini dengan sambungan internet sekali.',
   comingSoon: 'Akan datang',
+  loading: 'Memuatkan…',
+  retry: 'Cuba lagi',
+  crash: 'Maaf, ada ralat memaparkan halaman ini.',
+  crashHome: 'Kembali ke halaman utama',
   nav: {
     label: 'Navigasi utama',
     trip: 'Perjalanan',
