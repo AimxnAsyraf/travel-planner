@@ -69,6 +69,11 @@ describe('Overview', () => {
     expect(screen.getByText(ms.overview.stats(2, 3, 4))).toBeTruthy();
   });
 
+  it('links to the editor from the home screen', () => {
+    render(<Overview trip={sampleTrip} now={new Date('2026-12-01T00:00:00Z')} />);
+    expect(screen.getByRole('link', { name: ms.overview.edit }).getAttribute('href')).toBe('/edit');
+  });
+
   it('highlights nothing outside the trip', () => {
     render(<Overview trip={sampleTrip} now={new Date('2026-12-01T00:00:00Z')} />);
     expect(document.querySelectorAll('.today')).toHaveLength(0);

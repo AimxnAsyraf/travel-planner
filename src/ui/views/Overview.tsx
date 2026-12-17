@@ -1,7 +1,7 @@
 import type { Day, Trip } from '../../model/types';
 import { sortItems, todayInChina, tripPhase, type TripPhase } from '../../time/today';
 import { ms } from '../../i18n/ms';
-import { Chevron } from '../icons';
+import { Chevron, Pencil } from '../icons';
 
 const dayFmt = new Intl.DateTimeFormat('ms-MY', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Asia/Shanghai' });
 const weekdayFmt = new Intl.DateTimeFormat('ms-MY', { weekday: 'short', timeZone: 'Asia/Shanghai' });
@@ -51,6 +51,7 @@ export function Overview({ trip, now = new Date() }: { trip: Trip; now?: Date; p
     <div>
       <header class="hero">
         {cityZh && <div class="hero-mark" lang="zh" aria-hidden="true">{cityZh}</div>}
+        <a class="edit-link" href="/edit"><Pencil />{ms.overview.edit}</a>
         <p class="kicker"><span>{ms.overview.title}</span> · <span>{ms.overview.people(trip.travellers.length)}</span></p>
         <h1 class="hero-title">{trip.title}</h1>
         <p class="hero-sub">{ms.overview.stats(stops.length, days.length, itemCount)}</p>
