@@ -52,7 +52,7 @@ Muat naik data awal (`data/trip.seed.json`):
 SEED_URL=https://<your-worker>.workers.dev PUBLISH_SECRET=... npx tsx scripts/seed.ts
 ```
 
-Nota: `data/trip.seed.json` kini ialah data contoh. Gantikan dengan jadual sebenar anda sebelum menyemai.
+Nota: `data/trip.seed.json` ialah jadual sebenar Chengdu 17–24 Jan 2027, ditukar sekali dari spreadsheet itinerari. Nama pengembara masih "Pengembara 1–5" dan kenalan kecemasan masih kosong: kemas kini dalam editor (`/edit`). Data contoh boleh dijana ke `data/trip.sample.json` dengan `npx tsx scripts/write-sample-seed.ts`.
 
 Nota koordinat: ambil longitud/latitud dari Amap (高德, sistem GCJ-02), bukan dari Google Maps. Koordinat dari sumber lain boleh tersasar beberapa ratus meter apabila dibuka di Amap.
 

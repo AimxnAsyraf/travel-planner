@@ -1,27 +1,27 @@
 {
-  "version": 1,
-  "publishedAt": "2026-12-16T10:00:00Z",
-  "title": "Chengdu & Chongqing",
+  "version": 0,
+  "publishedAt": "2026-12-17T00:00:00Z",
+  "title": "Chengdu 17–24 Jan 2027",
   "travellers": [
     {
       "id": "t1",
-      "name": "Aiman"
+      "name": "Pengembara 1"
     },
     {
       "id": "t2",
-      "name": "Balqis"
+      "name": "Pengembara 2"
     },
     {
       "id": "t3",
-      "name": "Chong"
+      "name": "Pengembara 3"
     },
     {
       "id": "t4",
-      "name": "Dewi"
+      "name": "Pengembara 4"
     },
     {
       "id": "t5",
-      "name": "Emir"
+      "name": "Pengembara 5"
     }
   ],
   "stops": [
@@ -29,120 +29,1029 @@
       "id": "s1",
       "city": "Chengdu",
       "cityZh": "成都",
-      "from": "2027-01-10",
-      "to": "2027-01-12"
+      "from": "2027-01-17",
+      "to": "2027-01-17"
     },
     {
       "id": "s2",
-      "city": "Chongqing",
-      "cityZh": "重庆",
-      "from": "2027-01-13",
-      "to": "2027-01-14"
+      "city": "Huanglong & Jiuzhaigou",
+      "cityZh": "九寨沟",
+      "from": "2027-01-18",
+      "to": "2027-01-19"
+    },
+    {
+      "id": "s3",
+      "city": "Xiling Snow Mountain",
+      "cityZh": "西岭雪山",
+      "from": "2027-01-20",
+      "to": "2027-01-21"
+    },
+    {
+      "id": "s4",
+      "city": "Chengdu",
+      "cityZh": "成都",
+      "from": "2027-01-22",
+      "to": "2027-01-24"
     }
   ],
   "days": [
     {
-      "date": "2027-01-10",
+      "date": "2027-01-17",
       "stopId": "s1",
       "items": [
         {
-          "id": "i1",
-          "time": "14:00",
-          "kind": "penginapan",
-          "title": "Daftar masuk hotel",
-          "bookingId": "b1",
+          "id": "d1-1",
+          "time": "19:30",
+          "title": "Mendarat Tianfu (TFU)",
+          "kind": "pengangkutan",
           "place": {
-            "name": "Chengdu Hotel",
-            "nameZh": "成都酒店",
-            "addressZh": "成都市锦江区春熙路1号",
+            "name": "Tianfu Airport",
             "city": "Chengdu",
-            "cityZh": "成都",
-            "lng": 104.0817,
-            "lat": 30.6571
+            "nameZh": "天府机场",
+            "cityZh": "成都"
+          },
+          "bookingId": "b-flight-in"
+        },
+        {
+          "id": "d1-2",
+          "time": "19:45",
+          "endTime": "21:00",
+          "title": "Tianfu Airport -> Chengdu (±1.5 jam)",
+          "kind": "pengangkutan",
+          "place": {
+            "name": "Tianfu Airport",
+            "city": "Chengdu",
+            "nameZh": "天府机场",
+            "cityZh": "成都"
           }
         },
         {
-          "id": "i2",
-          "time": "18:30",
-          "kind": "makan",
-          "title": "Makan malam hotpot",
-          "place": {
-            "name": "Local hotpot place",
-            "city": "Chengdu"
-          }
-        }
-      ]
-    },
-    {
-      "date": "2027-01-11",
-      "stopId": "s1",
-      "items": [
-        {
-          "id": "i3",
-          "time": "09:00",
-          "endTime": "12:00",
+          "id": "d1-3",
+          "time": "21:00",
+          "endTime": "22:00",
+          "title": "Tower of Vitality",
           "kind": "aktiviti",
-          "title": "Pusat Penyelidikan Panda"
+          "place": {
+            "name": "Tower of Vitality (nama belum disahkan)",
+            "city": "Chengdu",
+            "nameZh": "活力塔",
+            "cityZh": "成都"
+          }
+        },
+        {
+          "id": "d1-4",
+          "time": "22:00",
+          "title": "Check-in",
+          "kind": "penginapan",
+          "bookingId": "b11"
+        },
+        {
+          "id": "d1-leg2",
+          "kind": "pengangkutan",
+          "title": "Laluan: TFU -> Chunxi (Opsyen A: Bas)",
+          "notes": "Naik di: Tianfu Airport T1/T2, tingkat 1 (天府机场T1/T2)\nPengangkutan: Airport Bus Line 1 (机场大巴1号线)\nTurun di: Chunxi Road, bawah panda IFS (春熙路, IFS爬墙大熊猫)\nMasa & harga: ±60–90 min. ¥15 siang/¥25 malam (Trip.com) vs ¥40 (chinaairlinetravel). Tiket via app Chengdu Bus atau kaunter.\nVerify: Verify masa bas malam dan harga. Hotel belum diketahui, Chunxi cuma contoh.",
+          "place": {
+            "name": "Chunxi Road (bawah panda IFS)",
+            "city": "Chengdu",
+            "nameZh": "春熙路",
+            "cityZh": "成都"
+          }
+        },
+        {
+          "id": "d1-leg3",
+          "kind": "pengangkutan",
+          "title": "Laluan: TFU -> Chunxi (Opsyen B: Metro)",
+          "notes": "Naik di: Tianfu International Airport T1&T2 (天府机场1号2号航站楼), Line 18 arah Chengdu South Railway Station (火车南站)\nPengangkutan: Metro Line 18 -> tukar Line 1 di Chengdu South -> tukar Line 2 di Tianfu Square (天府广场)\nTurun di: Chunxi Road (春熙路), Line 2, satu stesen dari Tianfu Square\nMasa & harga: ±70–75 min, ¥11. Express ±35 min ke Chengdu South. Tren pertama ±6:03 AM.\nVerify: Awas jangan naik Line 19 atau arah salah.",
+          "place": {
+            "name": "Chunxi Road (bawah panda IFS)",
+            "city": "Chengdu",
+            "nameZh": "春熙路",
+            "cityZh": "成都"
+          }
+        },
+        {
+          "id": "d1-leg4",
+          "kind": "pengangkutan",
+          "title": "Laluan: Tower of Vitality",
+          "notes": "Naik di: Ikut hotel / metro\nPengangkutan: Metro atau Didi\nTurun di: Tower of Vitality (活力塔) - confirm nama & lokasi tepat\nMasa & harga: 9–10 PM\nVerify: Nama tempat belum disahkan, tunjuk pin Amap kepada driver.",
+          "place": {
+            "name": "Tower of Vitality (nama belum disahkan)",
+            "city": "Chengdu",
+            "nameZh": "活力塔",
+            "cityZh": "成都"
+          }
+        },
+        {
+          "id": "d1-trans",
+          "kind": "pengangkutan",
+          "title": "Anggaran pengangkutan",
+          "notes": "Metro Line 18 (¥10–11, ±65–75 min termasuk tukar tren, last train ±23:30) atau Didi 2 kereta (±¥200/kereta + tol)"
+        },
+        {
+          "id": "d1-nota",
+          "kind": "aktiviti",
+          "title": "Nota & risiko",
+          "notes": "Lepas imigresen dan bagasi mungkin ±8:15 PM, jadi 7:45 PM agak awal. Kalau sampai pusat ±9:30 PM, Tower of Vitality 9–10 PM agak ketat; boleh skip kalau penat."
         }
       ]
     },
     {
-      "date": "2027-01-13",
+      "date": "2027-01-18",
       "stopId": "s2",
       "items": [
         {
-          "id": "i4",
-          "time": "10:00",
+          "id": "d2-1",
+          "time": "07:00",
+          "endTime": "09:00",
+          "title": "Chengdu -> Huanglong Jiuzhai Station (bas/tren)",
           "kind": "pengangkutan",
-          "title": "Kereta api ke Chongqing"
+          "place": {
+            "name": "Huanglong Jiuzhai Station",
+            "city": "Songpan",
+            "nameZh": "黄龙九寨站"
+          },
+          "bookingId": "b2"
+        },
+        {
+          "id": "d2-2",
+          "time": "09:00",
+          "endTime": "10:00",
+          "title": "Sarapan RTE, sediakan snack takut lapar tengah hari",
+          "kind": "makan"
+        },
+        {
+          "id": "d2-3",
+          "time": "10:00",
+          "title": "Bas ke Huanglong Scenic Area",
+          "kind": "pengangkutan",
+          "place": {
+            "name": "Huanglong Scenic Area",
+            "city": "Songpan",
+            "nameZh": "黄龙景区"
+          }
+        },
+        {
+          "id": "d2-4",
+          "time": "11:00",
+          "title": "Sampai, simpan luggage",
+          "kind": "aktiviti",
+          "place": {
+            "name": "Huanglong Scenic Area",
+            "city": "Songpan",
+            "nameZh": "黄龙景区"
+          }
+        },
+        {
+          "id": "d2-5",
+          "time": "11:30",
+          "title": "Naik cable car, explore Huanglong National Park",
+          "kind": "pengangkutan",
+          "place": {
+            "name": "Huanglong Scenic Area",
+            "city": "Songpan",
+            "nameZh": "黄龙景区"
+          },
+          "bookingId": "b7"
+        },
+        {
+          "id": "d2-6",
+          "time": "16:30",
+          "title": "Turun park, naik cable car",
+          "kind": "pengangkutan"
+        },
+        {
+          "id": "d2-7",
+          "time": "17:30",
+          "title": "Bas ke pintu masuk Jiuzhaigou National Park (cari hotel dekat entrance)",
+          "kind": "pengangkutan",
+          "place": {
+            "name": "Jiuzhaigou Visitor Center",
+            "city": "Jiuzhaigou",
+            "nameZh": "九寨沟景区游客中心",
+            "cityZh": "九寨沟"
+          }
+        },
+        {
+          "id": "d2-8",
+          "time": "19:00",
+          "title": "Check in hotel, makan RTE, tidur awal",
+          "kind": "penginapan",
+          "bookingId": "b9"
+        },
+        {
+          "id": "d2-leg5",
+          "kind": "pengangkutan",
+          "title": "Laluan: Hotel -> Chengdu East",
+          "notes": "Naik di: Stesen metro Chengdu East Railway Station (成都东站), Line 2 atau Line 7\nPengangkutan: Metro Line 2 / Line 7\nTurun di: Chengdu East (成都东站), keluar West Exit, jalan ±120 m\nMasa & harga: Sampai stesen 60 min sebelum tren (security check). Tren pagi bermula ±06:14.\nVerify: Tiket mesti tulis 成都东 (bukan Chengdu South/West). Metro pertama ±06:00.",
+          "place": {
+            "name": "Chengdu East Railway Station",
+            "city": "Chengdu",
+            "nameZh": "成都东站",
+            "cityZh": "成都"
+          }
+        },
+        {
+          "id": "d2-leg6",
+          "kind": "pengangkutan",
+          "title": "Laluan: Chengdu East -> Huanglong Jiuzhai",
+          "notes": "Naik di: Chengdu East (成都东站)\nPengangkutan: HSR. Contoh (jadual Okt 2026): C5746 06:14->07:53; C5782 06:45->08:30; C6362 08:12->10:01\nTurun di: Huanglong Jiuzhai Station (黄龙九寨站), Chuanzhusi, Songpan\nMasa & harga: 1j39–2j. ±¥130–143 kelas 2.\nVerify: Jadual Jan 2027 mungkin lain. Plan 7–9 AM: pilih C5746/C5782. Tiket bukak ±4 Jan.",
+          "place": {
+            "name": "Huanglong Jiuzhai Station",
+            "city": "Songpan",
+            "nameZh": "黄龙九寨站"
+          }
+        },
+        {
+          "id": "d2-leg7",
+          "kind": "pengangkutan",
+          "title": "Laluan: Huanglong Jiuzhai Station -> Huanglong",
+          "notes": "Naik di: Plaza stesen, perhentian bas shuttle (九旅悦行)\nPengangkutan: Bas shuttle rasmi atau teksi\nTurun di: Huanglong Scenic Area (黄龙景区), kemungkinan Visitor Center (游客中心)\nMasa & harga: Bas ¥28, 40–50 min. Teksi ±¥100, 35 min.\nVerify: Tempat turun tepat tak disahkan. Luggage storage belum disahkan.",
+          "place": {
+            "name": "Huanglong Scenic Area",
+            "city": "Songpan",
+            "nameZh": "黄龙景区"
+          }
+        },
+        {
+          "id": "d2-leg8",
+          "kind": "pengangkutan",
+          "title": "Laluan: Huanglong -> Jiuzhaigou",
+          "notes": "Naik di: Zhangzha Bus Station (漳扎汽车站) atau perhentian bas Huanglong\nPengangkutan: Bas antara taman\nTurun di: Zhangzha Town, dekat pintu masuk Jiuzhaigou (九寨沟景区游客中心 / Jiuzhai Goukou)\nMasa & harga: ±¥33–47, ±2.5 jam. Bertolak 5:30 PM -> sampai ±8 PM.\nVerify: Bas terakhir belum diketahui. Tunjuk nama hotel dalam Cina kepada driver.",
+          "place": {
+            "name": "Jiuzhaigou Visitor Center",
+            "city": "Jiuzhaigou",
+            "nameZh": "九寨沟景区游客中心",
+            "cityZh": "九寨沟"
+          }
+        },
+        {
+          "id": "d2-trans",
+          "kind": "pengangkutan",
+          "title": "Anggaran pengangkutan",
+          "notes": "HSR Chengdu East -> Huanglong Jiuzhai Station (1j39–2j, ±¥130–143). Stesen -> Huanglong: bas ¥28 (40–50 min) / teksi ±¥100. Huanglong -> Jiuzhaigou: bas ±¥33–47 (±2.5 jam)"
+        },
+        {
+          "id": "d2-nota",
+          "kind": "aktiviti",
+          "title": "Nota & risiko",
+          "notes": "CONFLICT: bas Huanglong->Jiuzhaigou ±2.5 jam, jadi bertolak 5:30 PM sampai hotel ±8 PM, bukan 7 PM. Bas terakhir belum disahkan, tanya sebelum masuk park. Cable car turun last ±17:30. Check luggage storage Huanglong."
+        }
+      ]
+    },
+    {
+      "date": "2027-01-19",
+      "stopId": "s2",
+      "items": [
+        {
+          "id": "d3-1",
+          "time": "07:00",
+          "title": "Sarapan RTE sebelum masuk park",
+          "kind": "makan"
+        },
+        {
+          "id": "d3-2",
+          "time": "08:00",
+          "title": "Check out hotel",
+          "kind": "penginapan"
+        },
+        {
+          "id": "d3-3",
+          "time": "08:30",
+          "title": "Masuk National Park, simpan luggage",
+          "kind": "aktiviti",
+          "place": {
+            "name": "Jiuzhaigou Visitor Center",
+            "city": "Jiuzhaigou",
+            "nameZh": "九寨沟景区游客中心",
+            "cityZh": "九寨沟"
+          },
+          "bookingId": "b8"
+        },
+        {
+          "id": "d3-4",
+          "time": "09:00",
+          "title": "Explore park",
+          "kind": "aktiviti",
+          "place": {
+            "name": "Jiuzhaigou Visitor Center",
+            "city": "Jiuzhaigou",
+            "nameZh": "九寨沟景区游客中心",
+            "cityZh": "九寨沟"
+          }
+        },
+        {
+          "id": "d3-5",
+          "time": "14:30",
+          "title": "Keluar park (ikut last train: keluar ±4 jam sebelum last train, bukan baru naik bas)",
+          "kind": "pengangkutan",
+          "notes": "Terus ke stesen, naik bas"
+        },
+        {
+          "id": "d3-7",
+          "time": "18:30",
+          "title": "Tren ke Chengdu",
+          "kind": "pengangkutan",
+          "place": {
+            "name": "Huanglong Jiuzhai Station",
+            "city": "Songpan",
+            "nameZh": "黄龙九寨站"
+          },
+          "bookingId": "b3"
+        },
+        {
+          "id": "d3-8",
+          "time": "20:30",
+          "title": "Sampai stesen, gerak hotel check in",
+          "kind": "penginapan",
+          "place": {
+            "name": "Chengdu East Railway Station",
+            "city": "Chengdu",
+            "nameZh": "成都东站",
+            "cityZh": "成都"
+          },
+          "bookingId": "b11"
+        },
+        {
+          "id": "d3-9",
+          "time": "21:30",
+          "title": "Makan di Chengdu",
+          "kind": "makan"
+        },
+        {
+          "id": "d3-10",
+          "time": "23:00",
+          "title": "Tidur",
+          "kind": "penginapan"
+        },
+        {
+          "id": "d3-leg9",
+          "kind": "pengangkutan",
+          "title": "Laluan: Jiuzhaigou -> Huanglong Jiuzhai Station",
+          "notes": "Naik di: Zhangzha, dekat Visitor Center atau perhentian hotel\nPengangkutan: Shuttle rasmi (九旅悦行)/teksi\nTurun di: Huanglong Jiuzhai Station (黄龙九寨站)\nMasa & harga: Bas ¥51, ±2 jam. Teksi ±¥200–300. Bertolak 2:30 PM.\nVerify: Jadual bas pulang tak diterbitkan, guna mini program 九旅悦行 atau tanya hotel.",
+          "place": {
+            "name": "Huanglong Jiuzhai Station",
+            "city": "Songpan",
+            "nameZh": "黄龙九寨站"
+          }
+        },
+        {
+          "id": "d3-leg10",
+          "kind": "pengangkutan",
+          "title": "Laluan: Huanglong Jiuzhai -> Chengdu",
+          "notes": "Naik di: Huanglong Jiuzhai Station\nPengangkutan: HSR ke Chengdu East (成都东站), plan tren 6:30 PM\nTurun di: Chengdu East, lepas tu metro Line 2/7 ke hotel\nMasa & harga: 1j39–2j. Sampai ±8:30 PM.\nVerify: Jadual petang/malam belum aku jumpa, check 12306. Confirm last train.",
+          "place": {
+            "name": "Chengdu East Railway Station",
+            "city": "Chengdu",
+            "nameZh": "成都东站",
+            "cityZh": "成都"
+          }
+        },
+        {
+          "id": "d3-trans",
+          "kind": "pengangkutan",
+          "title": "Anggaran pengangkutan",
+          "notes": "Bas/teksi Zhangzha -> Huanglong Jiuzhai Station (±2 jam, bas ¥51), lepas tu HSR ke Chengdu East (1j39–2j)"
+        },
+        {
+          "id": "d3-nota",
+          "kind": "aktiviti",
+          "title": "Nota & risiko",
+          "notes": "Park buka 8:30, last entry ±14:00, tutup 18:00. Tiket ¥80 + bas ¥80. Keluar 2:30 PM + bas 2 jam = sampai stesen ±4:30–5 PM, tunggu tren 6:30 PM okay. Pastikan beli tiket tren 6:30 PM dulu (check 12306) dan ada jadual last train. Hotel Chengdu malam 19 Jan sama dengan 17–18 Jan? Confirm."
+        }
+      ]
+    },
+    {
+      "date": "2027-01-20",
+      "stopId": "s3",
+      "items": [
+        {
+          "id": "d4-1",
+          "time": "07:00",
+          "title": "Check out, sarapan RTE di stesen",
+          "kind": "penginapan"
+        },
+        {
+          "id": "d4-2",
+          "time": "09:00",
+          "title": "Tren ke Dayi",
+          "kind": "pengangkutan",
+          "place": {
+            "name": "Dayi Station",
+            "city": "Dayi",
+            "nameZh": "大邑站",
+            "cityZh": "大邑"
+          },
+          "bookingId": "b4"
+        },
+        {
+          "id": "d4-3",
+          "time": "09:30",
+          "title": "Bas khas ±1 jam",
+          "kind": "pengangkutan",
+          "bookingId": "b5"
+        },
+        {
+          "id": "d4-4",
+          "time": "10:30",
+          "title": "Naik cable car atas",
+          "kind": "pengangkutan",
+          "place": {
+            "name": "Xiling Snow Mountain",
+            "city": "Dayi",
+            "nameZh": "西岭雪山",
+            "cityZh": "大邑"
+          }
+        },
+        {
+          "id": "d4-5",
+          "time": "12:00",
+          "title": "Sampai, check in hotel (makan RTE kalau lapar)",
+          "kind": "penginapan",
+          "notes": "Snow Playground, main sampai puas\nMalam bebas, makan RTE / Maggie",
+          "bookingId": "b10"
+        },
+        {
+          "id": "d4-8",
+          "time": "23:00",
+          "title": "Tidur",
+          "kind": "penginapan"
+        },
+        {
+          "id": "d4-leg11",
+          "kind": "pengangkutan",
+          "title": "Laluan: Hotel -> Chengdu station (Dayi)",
+          "notes": "Naik di: Chengdu West / East / South ikut tiket\nPengangkutan: Metro ke stesen HSR\nTurun di: Stesen HSR ikut tiket ke Dayi\nMasa & harga: Plan 9:00 AM tren\nVerify: Pilih tren ±8:00 supaya sempat shuttle 9:25."
+        },
+        {
+          "id": "d4-leg12",
+          "kind": "pengangkutan",
+          "title": "Laluan: Chengdu -> Dayi -> Xiling",
+          "notes": "Naik di: Chengdu station -> Dayi Station (大邑站)\nPengangkutan: HSR ke Dayi (±30 min) + shuttle/bas khas ke Xiling (±1 jam)\nTurun di: Xiling Snow Mountain (西岭雪山) cable car / hotel\nMasa & harga: HSR ±30 min, shuttle 1–2 jam. Shuttle ke taman 7:20, 8:55, 9:25, 11:10, 12:30\nVerify: Masa shuttle pulang belum diketahui.",
+          "place": {
+            "name": "Xiling Snow Mountain",
+            "city": "Dayi",
+            "nameZh": "西岭雪山",
+            "cityZh": "大邑"
+          }
+        },
+        {
+          "id": "d4-leg13",
+          "kind": "pengangkutan",
+          "title": "Laluan: Alternatif: bas Chadianzi -> Xiling",
+          "notes": "Naik di: Chadianzi Bus Station (茶店子客运站), Metro Line 2 Exit D, jalan ±360 m\nPengangkutan: Bas tourist coach terus (9:00/9:30)\nTurun di: Xiling back-mountain ski area / parking lot\nMasa & harga: ¥38 sehala/¥72 pergi balik, ±2.5 jam.\nVerify: Fallback kalau HSR+shuttle tak sempat.",
+          "place": {
+            "name": "Chadianzi Bus Station",
+            "city": "Chengdu",
+            "nameZh": "茶店子客运站",
+            "cityZh": "成都"
+          }
+        },
+        {
+          "id": "d4-trans",
+          "kind": "pengangkutan",
+          "title": "Anggaran pengangkutan",
+          "notes": "HSR Chengdu -> Dayi Station (大邑站, ±30 min) + bas khas ±1 jam. Alternatif: bas dari Chadianzi (茶店子) ¥38, ±2.5 jam"
+        },
+        {
+          "id": "d4-nota",
+          "kind": "aktiviti",
+          "title": "Nota & risiko",
+          "notes": "CONFLICT: shuttle Dayi -> Xiling (sumber) 7:20, 8:55, 9:25, 11:10, 12:30. Tren bertolak 9:00 sampai ±9:30, jadi terlepas 9:25, tunggu 11:10 dan cable car lewat dari 10:30. Cadang tren lebih awal (±8:00). Hotel Xiling mesti tempah, Chengdu hotel check out Day 4."
+        }
+      ]
+    },
+    {
+      "date": "2027-01-21",
+      "stopId": "s3",
+      "items": [
+        {
+          "id": "d5-1",
+          "time": "08:00",
+          "title": "Sarapan (kalau hotel tak halal, makan RTE je)",
+          "kind": "makan"
+        },
+        {
+          "id": "d5-2",
+          "time": "09:00",
+          "title": "Main snow lagi",
+          "kind": "aktiviti"
+        },
+        {
+          "id": "d5-3",
+          "time": "11:00",
+          "title": "Pack, check out",
+          "kind": "penginapan"
+        },
+        {
+          "id": "d5-4",
+          "time": "12:00",
+          "title": "Main snow lagi, layan view",
+          "kind": "aktiviti"
+        },
+        {
+          "id": "d5-5",
+          "time": "13:30",
+          "title": "Turun cable car ke car park, ready naik bas",
+          "kind": "pengangkutan"
+        },
+        {
+          "id": "d5-6",
+          "time": "14:30",
+          "title": "Bas ke Chengdu",
+          "kind": "pengangkutan",
+          "place": {
+            "name": "Xiling car park",
+            "city": "Dayi",
+            "nameZh": "西岭雪山停车场",
+            "cityZh": "大邑"
+          },
+          "bookingId": "b5"
+        },
+        {
+          "id": "d5-7",
+          "time": "17:00",
+          "title": "Check in hotel Chengdu",
+          "kind": "penginapan",
+          "bookingId": "b11"
+        },
+        {
+          "id": "d5-8",
+          "time": "18:00",
+          "title": "Explore town, food hunting",
+          "kind": "makan"
+        },
+        {
+          "id": "d5-9",
+          "time": "23:00",
+          "title": "Tidur",
+          "kind": "penginapan"
+        },
+        {
+          "id": "d5-leg14",
+          "kind": "pengangkutan",
+          "title": "Laluan: Xiling car park -> Chengdu",
+          "notes": "Naik di: Car park Xiling ski area / back hill (西岭雪山停车场)\nPengangkutan: Bas pulang (14:00 dan 16:00 ikut sumber) atau shuttle ke Dayi + HSR\nTurun di: Chadianzi Bus Station (茶店子客运站) atau Dayi Station, lepas tu metro ke hotel\nMasa & harga: ±2.5 jam bas\nVerify: 2:30 PM tak disahkan. Confirm masa dengan hotel/driver sebelum 21 Jan.",
+          "place": {
+            "name": "Xiling car park",
+            "city": "Dayi",
+            "nameZh": "西岭雪山停车场",
+            "cityZh": "大邑"
+          }
+        },
+        {
+          "id": "d5-trans",
+          "kind": "pengangkutan",
+          "title": "Anggaran pengangkutan",
+          "notes": "Bas dari car park Xiling -> Chengdu (±2.5 jam) atau shuttle ke Dayi + HSR"
+        },
+        {
+          "id": "d5-nota",
+          "kind": "aktiviti",
+          "title": "Nota & risiko",
+          "notes": "CONFLICT: bas pulang dari ski area (sumber eastchinatrip) 14:00 dan 16:00 sahaja, 2:30 PM tak disahkan. Sampai car park sebelum 14:00 atau naik 16:00 (sampai Chengdu ±6:30–7 PM). Hotel Chengdu 21 Jan kena tempah."
+        }
+      ]
+    },
+    {
+      "date": "2027-01-22",
+      "stopId": "s4",
+      "items": [
+        {
+          "id": "d6-1",
+          "time": "06:00",
+          "title": "Bangun, ready, check out",
+          "kind": "penginapan"
+        },
+        {
+          "id": "d6-2",
+          "time": "07:00",
+          "title": "Dekat pick up point, makan RTE siap-siap",
+          "kind": "makan",
+          "place": {
+            "name": "Chunxi Road (bawah panda IFS)",
+            "city": "Chengdu",
+            "nameZh": "春熙路",
+            "cityZh": "成都"
+          }
+        },
+        {
+          "id": "d6-3",
+          "time": "07:30",
+          "title": "Bas bertolak",
+          "kind": "pengangkutan",
+          "bookingId": "b6"
+        },
+        {
+          "id": "d6-4",
+          "time": "11:30",
+          "title": "Sampai, simpan luggage, naik",
+          "kind": "aktiviti",
+          "place": {
+            "name": "Bipenggou Visitor Center",
+            "city": "Lixian",
+            "nameZh": "毕棚沟游客中心",
+            "cityZh": "理县"
+          }
+        },
+        {
+          "id": "d6-5",
+          "time": "12:00",
+          "title": "Start explore",
+          "kind": "aktiviti"
+        },
+        {
+          "id": "d6-6",
+          "time": "16:00",
+          "title": "Keluar ke car park",
+          "kind": "aktiviti"
+        },
+        {
+          "id": "d6-7",
+          "time": "17:00",
+          "title": "Bas bertolak",
+          "kind": "pengangkutan",
+          "bookingId": "b6"
+        },
+        {
+          "id": "d6-8",
+          "time": "22:00",
+          "title": "Check in hotel, makan malam di Chengdu",
+          "kind": "penginapan",
+          "bookingId": "b11"
+        },
+        {
+          "id": "d6-9",
+          "title": "Tidur (±12 tengah malam)",
+          "kind": "penginapan"
+        },
+        {
+          "id": "d6-leg15",
+          "kind": "pengangkutan",
+          "title": "Laluan: Chunxi -> Bipenggou (shuttle)",
+          "notes": "Naik di: Chunxi Road (春熙路) / pick up point\nPengangkutan: Scenic shuttle bus 07:00/07:30\nTurun di: Pintu masuk Bipenggou (毕棚沟游客中心)\nMasa & harga: ¥80, 3.5–4 jam, book 1 hari awal. Pulang 15:00–17:00 dari parking.\nVerify: Lebih selamat berbanding bas awam. Confirm masa pulang dengan driver dan taman buka musim sejuk.",
+          "place": {
+            "name": "Chunxi Road (bawah panda IFS)",
+            "city": "Chengdu",
+            "nameZh": "春熙路",
+            "cityZh": "成都"
+          }
+        },
+        {
+          "id": "d6-leg16",
+          "kind": "pengangkutan",
+          "title": "Laluan: Alternatif: bas awam",
+          "notes": "Naik di: Chadianzi Bus Station (茶店子客运站) -> Lixian Bus Station (理县客运中心)\nPengangkutan: Bas jarak jauh + minibus/teksi ke gate\nTurun di: Bipenggou Visitor Center\nMasa & harga: ±¥70–100 seorang, ±3–5 jam\nVerify: Bas terakhir Lixian->Chengdu ±5 PM, risiko tinggi. Kekal pilih shuttle/private van.",
+          "place": {
+            "name": "Chadianzi Bus Station",
+            "city": "Chengdu",
+            "nameZh": "茶店子客运站",
+            "cityZh": "成都"
+          }
+        },
+        {
+          "id": "d6-trans",
+          "kind": "pengangkutan",
+          "title": "Anggaran pengangkutan",
+          "notes": "Scenic shuttle dari Chunxi Road (春熙路) 7:00/7:30, ¥80, 3.5–4 jam, book sehari awal. Atau private van"
+        },
+        {
+          "id": "d6-nota",
+          "kind": "aktiviti",
+          "title": "Nota & risiko",
+          "notes": "RISIKO: Bipenggou musim sejuk, verify taman buka dan jalan tak ditutup salji. Pulang 15:00–17:00 dari parking, 5 PM bertolak sampai ±9–10 PM okay. Check out hotel pagi 22 Jan tapi balik 10 PM: tanya hotel simpan luggage atau tempah semula. Makan malam 10 PM lewat, kebanyakan kedai tutup."
+        }
+      ]
+    },
+    {
+      "date": "2027-01-23",
+      "stopId": "s4",
+      "items": [
+        {
+          "id": "d7-1",
+          "time": "08:30",
+          "endTime": "12:00",
+          "title": "Exploration",
+          "kind": "aktiviti"
+        },
+        {
+          "id": "d7-2",
+          "time": "17:00",
+          "endTime": "20:00",
+          "title": "Souvenir shopping",
+          "kind": "aktiviti"
+        },
+        {
+          "id": "d7-3",
+          "title": "Bebas",
+          "kind": "aktiviti"
+        },
+        {
+          "id": "d7-leg17",
+          "kind": "pengangkutan",
+          "title": "Laluan: Chengdu town",
+          "notes": "Pengangkutan: Metro Line 1/2/3/4\nTurun di: Contoh: Kuanzhai Alley, Wuhou Shrine, Chunxi Road\nVerify: Belum ada rancangan khusus."
+        },
+        {
+          "id": "d7-trans",
+          "kind": "pengangkutan",
+          "title": "Anggaran pengangkutan",
+          "notes": "Metro Chengdu (contactless Visa/Mastercard) atau Didi"
+        },
+        {
+          "id": "d7-nota",
+          "kind": "aktiviti",
+          "title": "Nota & risiko",
+          "notes": "Tengah hari dan petang bebas, boleh masuk Kuanzhai Alley, Wuhou Shrine atau bookstore. Dujiangyan dah dibuang dari plan."
+        }
+      ]
+    },
+    {
+      "date": "2027-01-24",
+      "stopId": "s4",
+      "items": [
+        {
+          "id": "d8-1",
+          "time": "06:30",
+          "endTime": "08:00",
+          "title": "Chengdu -> Tianfu Airport (bas)",
+          "kind": "pengangkutan",
+          "place": {
+            "name": "Tianfu Airport",
+            "city": "Chengdu",
+            "nameZh": "天府机场",
+            "cityZh": "成都"
+          },
+          "bookingId": "b12"
+        },
+        {
+          "id": "d8-2",
+          "time": "09:20",
+          "title": "Flight pulang",
+          "kind": "pengangkutan",
+          "bookingId": "b-flight-out"
+        },
+        {
+          "id": "d8-leg18",
+          "kind": "pengangkutan",
+          "title": "Laluan: Chunxi -> Tianfu Airport",
+          "notes": "Naik di: Chunxi Road, bawah panda IFS\nPengangkutan: Airport Bus Line 1 atau Didi\nTurun di: Tianfu Airport T1/T2\nMasa & harga: ±80–90 min.\nVerify: Cadang Didi/private pickup 5:00–5:30 AM. Flight 9:20 AM.",
+          "place": {
+            "name": "Tianfu Airport",
+            "city": "Chengdu",
+            "nameZh": "天府机场",
+            "cityZh": "成都"
+          }
+        },
+        {
+          "id": "d8-trans",
+          "kind": "pengangkutan",
+          "title": "Anggaran pengangkutan",
+          "notes": "Airport bus (¥15 siang/¥25 malam, 60–90 min), masa bas pertama belum disahkan. Metro mula ±06:00"
+        },
+        {
+          "id": "d8-nota",
+          "kind": "aktiviti",
+          "title": "Nota & risiko",
+          "notes": "RISIKO BESAR: sampai 8:00 AM untuk flight antarabangsa 9:20 AM terlalu lewat (check-in tutup ±60 min sebelum). Cadang keluar 5:00–5:30 AM, Didi/private pickup (±¥200/kereta + tol, 60 min)."
         }
       ]
     }
   ],
   "bookings": [
     {
-      "id": "b1",
-      "kind": "hotel",
-      "title": "Chengdu Hotel",
-      "ref": "ABC123",
-      "at": "2027-01-10T14:00:00+08:00"
-    }
-  ],
-  "expenses": [
-    {
-      "id": "x1",
-      "date": "2027-01-10",
-      "title": "Makan malam",
-      "amountFen": 25000,
-      "paidBy": "t1"
+      "id": "b-flight-in",
+      "kind": "penerbangan",
+      "title": "Penerbangan tiba Tianfu (TFU)",
+      "at": "2027-01-17T19:30:00+08:00",
+      "place": {
+        "name": "Tianfu Airport",
+        "city": "Chengdu",
+        "nameZh": "天府机场",
+        "cityZh": "成都"
+      },
+      "notes": "Mendarat 7:30 PM (dari sheet Itinerary). No. penerbangan belum diisi."
     },
     {
-      "id": "x2",
-      "date": "2027-01-11",
-      "title": "Tiket panda",
-      "amountFen": 10001,
-      "paidBy": "t2"
+      "id": "b-flight-out",
+      "kind": "penerbangan",
+      "title": "Penerbangan pulang dari Tianfu (TFU)",
+      "at": "2027-01-24T09:20:00+08:00",
+      "place": {
+        "name": "Tianfu Airport",
+        "city": "Chengdu",
+        "nameZh": "天府机场",
+        "cityZh": "成都"
+      },
+      "notes": "Flight 9:20 AM. Check-in tutup ±60 min sebelum. No. penerbangan belum diisi."
+    },
+    {
+      "id": "b2",
+      "kind": "kereta-api",
+      "title": "HSR Chengdu -> Huanglong Jiuzhai",
+      "notes": "Tarikh perjalanan: 18 Jan\nTiket/tempahan: 4 Jan 2027\n15 hari awal, verify app 12306",
+      "place": {
+        "name": "Chengdu East Railway Station",
+        "city": "Chengdu",
+        "nameZh": "成都东站",
+        "cityZh": "成都"
+      }
+    },
+    {
+      "id": "b3",
+      "kind": "kereta-api",
+      "title": "HSR Jiuzhaigou -> Chengdu (tren 6:30 PM)",
+      "notes": "Tarikh perjalanan: 19 Jan\nTiket/tempahan: 5 Jan 2027\nCheck last train",
+      "at": "2027-01-19T18:30:00+08:00",
+      "place": {
+        "name": "Huanglong Jiuzhai Station",
+        "city": "Songpan",
+        "nameZh": "黄龙九寨站"
+      }
+    },
+    {
+      "id": "b4",
+      "kind": "kereta-api",
+      "title": "HSR Chengdu -> Dayi (Xiling)",
+      "notes": "Tarikh perjalanan: 20 Jan\nTiket/tempahan: 6 Jan 2027 (verify)\nPilih tren ±8:00 AM",
+      "place": {
+        "name": "Dayi Station",
+        "city": "Dayi",
+        "nameZh": "大邑站",
+        "cityZh": "大邑"
+      }
+    },
+    {
+      "id": "b5",
+      "kind": "lain",
+      "title": "Shuttle Dayi -> Xiling / bas pulang Xiling",
+      "notes": "Tarikh perjalanan: 20–21 Jan\nTiket/tempahan: Verify di Trip.com atau hotel\nConfirm masa pulang (14:00/16:00)",
+      "place": {
+        "name": "Dayi Station",
+        "city": "Dayi",
+        "nameZh": "大邑站",
+        "cityZh": "大邑"
+      }
+    },
+    {
+      "id": "b6",
+      "kind": "lain",
+      "title": "Bas / van Bipenggou",
+      "notes": "Tarikh perjalanan: 22 Jan\nTiket/tempahan: Confirm masa bas balik\nAtau private van",
+      "place": {
+        "name": "Chunxi Road (bawah panda IFS)",
+        "city": "Chengdu",
+        "nameZh": "春熙路",
+        "cityZh": "成都"
+      }
+    },
+    {
+      "id": "b7",
+      "kind": "tiket",
+      "title": "Tiket Huanglong",
+      "notes": "Tarikh perjalanan: 18 Jan\nTiket/tempahan: Booking online (WeChat/Trip.com)\n¥60 + cable car ¥80/¥40",
+      "place": {
+        "name": "Huanglong Scenic Area",
+        "city": "Songpan",
+        "nameZh": "黄龙景区"
+      }
+    },
+    {
+      "id": "b8",
+      "kind": "tiket",
+      "title": "Tiket Jiuzhaigou",
+      "notes": "Tarikh perjalanan: 19 Jan\nTiket/tempahan: Booking online\n¥160/org musim rendah",
+      "place": {
+        "name": "Jiuzhaigou Visitor Center",
+        "city": "Jiuzhaigou",
+        "nameZh": "九寨沟景区游客中心",
+        "cityZh": "九寨沟"
+      }
+    },
+    {
+      "id": "b9",
+      "kind": "hotel",
+      "title": "Hotel dekat entrance Jiuzhaigou (Zhangzha)",
+      "notes": "Tarikh perjalanan: 18 Jan malam\nTiket/tempahan: Tempah awal\nTanya luggage storage",
+      "place": {
+        "name": "Zhangzha Bus Station",
+        "city": "Jiuzhaigou",
+        "nameZh": "漳扎汽车站",
+        "cityZh": "九寨沟"
+      }
+    },
+    {
+      "id": "b10",
+      "kind": "hotel",
+      "title": "Hotel Xiling",
+      "notes": "Tarikh perjalanan: 20 Jan malam\nTiket/tempahan: Tempah awal\nTanya halal / sarapan",
+      "place": {
+        "name": "Xiling Snow Mountain",
+        "city": "Dayi",
+        "nameZh": "西岭雪山",
+        "cityZh": "大邑"
+      }
+    },
+    {
+      "id": "b11",
+      "kind": "hotel",
+      "title": "Hotel Chengdu (17, 19, 21, 22, 23 Jan)",
+      "notes": "Tarikh perjalanan: Berbilang\nTiket/tempahan: Tempah awal\n22 Jan check out pagi, balik 10 PM: simpan luggage atau tempah semula"
+    },
+    {
+      "id": "b12",
+      "kind": "lain",
+      "title": "Pickup Day 8 (5:00–5:30 AM)",
+      "notes": "Tarikh perjalanan: 24 Jan\nTiket/tempahan: Tempah awal\nFlight 9:20 AM",
+      "at": "2027-01-24T05:00:00+08:00"
     }
   ],
+  "expenses": [],
   "checklist": [
     {
-      "id": "c1",
-      "text": "Pasang eSIM"
+      "id": "c2",
+      "group": "Tempahan",
+      "text": "Tempah: HSR Chengdu -> Huanglong Jiuzhai (4 Jan 2027)"
+    },
+    {
+      "id": "c3",
+      "group": "Tempahan",
+      "text": "Tempah: HSR Jiuzhaigou -> Chengdu (tren 6:30 PM) (5 Jan 2027)"
+    },
+    {
+      "id": "c4",
+      "group": "Tempahan",
+      "text": "Tempah: HSR Chengdu -> Dayi (Xiling) (6 Jan 2027 (verify))"
+    },
+    {
+      "id": "c5",
+      "group": "Tempahan",
+      "text": "Tempah: Shuttle Dayi -> Xiling / bas pulang Xiling (Verify di Trip.com atau hotel)"
+    },
+    {
+      "id": "c6",
+      "group": "Tempahan",
+      "text": "Tempah: Bas / van Bipenggou (Confirm masa bas balik)"
+    },
+    {
+      "id": "c7",
+      "group": "Tempahan",
+      "text": "Tempah: Tiket Huanglong (Booking online (WeChat/Trip.com))"
+    },
+    {
+      "id": "c8",
+      "group": "Tempahan",
+      "text": "Tempah: Tiket Jiuzhaigou (Booking online)"
+    },
+    {
+      "id": "c9",
+      "group": "Tempahan",
+      "text": "Tempah: Hotel dekat entrance Jiuzhaigou (Zhangzha) (Tempah awal)"
+    },
+    {
+      "id": "c10",
+      "group": "Tempahan",
+      "text": "Tempah: Hotel Xiling (Tempah awal)"
+    },
+    {
+      "id": "c11",
+      "group": "Tempahan",
+      "text": "Tempah: Hotel Chengdu (17, 19, 21, 22, 23 Jan) (Tempah awal)"
+    },
+    {
+      "id": "c12",
+      "group": "Tempahan",
+      "text": "Tempah: Pickup Day 8 (5:00–5:30 AM) (Tempah awal)"
     }
   ],
   "packing": [
     {
-      "id": "p1",
-      "text": "Pasport",
-      "group": "Dokumen"
+      "id": "p2",
+      "text": "Oxygen tank — Standby kalau AMS (Huanglong >3,500m)"
+    },
+    {
+      "id": "p3",
+      "text": "Panadol / ubat sakit kepala & gunung"
+    },
+    {
+      "id": "p4",
+      "text": "Ready-to-eat (halal) — Takde makanan halal kat gunung"
+    },
+    {
+      "id": "p5",
+      "text": "1st layer (Heattech) — Suhu siang 3–6°C, malam sampai -10°C di Jiuzhaigou"
+    },
+    {
+      "id": "p6",
+      "text": "Thermal flask, kasut grip/crampons — Trail berais"
+    },
+    {
+      "id": "p7",
+      "text": "Pasport (sah >6 bulan) — Visa-free 30 hari. Perlu untuk HSR dan tiket park"
+    },
+    {
+      "id": "p8",
+      "text": "eSIM/VPN, Alipay/WeChat Pay — Setup sebelum bertolak"
     }
   ],
-  "emergency": [
-    {
-      "id": "e1",
-      "kind": "hotel",
-      "label": "Resepsi hotel",
-      "phone": "+86 28 0000 0000"
-    }
-  ]
+  "emergency": []
 }
