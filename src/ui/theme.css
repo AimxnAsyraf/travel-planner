@@ -44,6 +44,7 @@ a { color: var(--chili); }
 .editor-form { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
 .field { display: flex; flex-direction: column; gap: 2px; font-size: .875rem; }
 .field input, .field select { min-height: 44px; padding: 0 10px; font: inherit; border: 1px solid #e6dccb; border-radius: 8px; background: #fff; }
+.field textarea { min-height: 88px; padding: 8px 10px; font: inherit; border: 1px solid #e6dccb; border-radius: 8px; background: #fff; resize: vertical; }
 .editor-place { border: 1px solid #e6dccb; border-radius: 8px; display: flex; flex-direction: column; gap: 8px; }
 .editor-lock { border: 0; padding: 0; margin: 0; min-width: 0; }
 .editor-error { color: var(--chili); margin: 0; }

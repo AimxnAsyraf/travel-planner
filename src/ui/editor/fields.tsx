@@ -4,7 +4,15 @@ import { ms } from '../../i18n/ms';
 
 const e = ms.editor;
 
-export function Field({ label, value, onInput, type = 'text' }: { label: string; value: string; onInput: (v: string) => void; type?: 'text' | 'password' | 'date' | 'time' | 'datetime-local' | 'url' | 'tel' | 'number' }) {
+export function Field({ label, value, onInput, type = 'text', multiline }: { label: string; value: string; onInput: (v: string) => void; type?: 'text' | 'password' | 'date' | 'time' | 'datetime-local' | 'url' | 'tel' | 'number'; multiline?: boolean }) {
+  if (multiline) {
+    return (
+      <label class="field">
+        <span>{label}</span>
+        <textarea rows={4} value={value} onInput={(ev) => onInput((ev.target as HTMLTextAreaElement).value)} />
+      </label>
+    );
+  }
   return (
     <label class="field">
       <span>{label}</span>

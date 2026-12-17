@@ -74,6 +74,19 @@ describe('Editor drafting', () => {
     expect(added.place?.lng).toBe(104.1);
   });
 
+  it('edits notes in a multi-line field that keeps line breaks', () => {
+    withSecret();
+    render(<Editor trip={trip()} storage={localStorage} />);
+    const day = screen.getByText('2027-01-10').closest('.item') as HTMLElement;
+    fireEvent.click(within(day).getByRole('button', { name: `${e.add} ${e.items}` }));
+    fireEvent.input(screen.getByLabelText(e.f.title), { target: { value: 'Laluan' } });
+    const notes = screen.getByLabelText(e.f.notes);
+    expect(notes.tagName).toBe('TEXTAREA');
+    fireEvent.input(notes, { target: { value: 'Naik di: A\nTurun di: B' } });
+    fireEvent.click(screen.getByRole('button', { name: e.save }));
+    expect(getDraft(localStorage)!.days[0].items.at(-1)!.notes).toBe('Naik di: A\nTurun di: B');
+  });
+
   it('rejects a bad expense amount and saves a good one', () => {
     withSecret();
     const t = trip();

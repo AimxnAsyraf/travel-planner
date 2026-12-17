@@ -15,7 +15,7 @@ export function BookingForm({ value, onSave, onCancel }: { value: Booking; onSav
       <Field label={f.ref} value={v.ref ?? ''} onInput={(x) => setV(setOpt(v, 'ref', x))} />
       <Field label={f.at} type="datetime-local" value={v.at ?? ''} onInput={(x) => setV(setOpt(v, 'at', x))} />
       <Field label={f.url} type="url" value={v.url ?? ''} onInput={(x) => setV(setOpt(v, 'url', x))} />
-      <Field label={f.notes} value={v.notes ?? ''} onInput={(x) => setV(setOpt(v, 'notes', x))} />
+      <Field label={f.notes} multiline value={v.notes ?? ''} onInput={(x) => setV(setOpt(v, 'notes', x))} />
       <PlaceFields value={v.place} onChange={(p) => { const { place: _p, ...rest } = v; setV(p ? { ...rest, place: p } : rest); }} />
     </Form>
   );
