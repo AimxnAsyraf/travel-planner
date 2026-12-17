@@ -26,6 +26,10 @@ function readCache(storage: KV): { trip: Trip; cachedAt?: string } | null {
   return { trip, cachedAt: storage.getItem('tripCachedAt') ?? undefined };
 }
 
+export function readCachedTrip(storage: KV): { trip: Trip | null; cachedAt?: string } {
+  return readCache(storage) ?? { trip: null };
+}
+
 function writeCache(storage: KV, trip: Trip): string {
   const cachedAt = new Date().toISOString();
   storage.setItem('trip', JSON.stringify(trip));

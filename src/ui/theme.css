@@ -39,3 +39,11 @@ a { color: var(--chili); }
 .check-row { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; margin-bottom: 6px; background: #fff; border: 1px solid #e6dccb; border-radius: 8px; }
 .check-row input { width: 24px; height: 24px; flex: none; }
 .check-row.done span { text-decoration: line-through; opacity: .6; }
+
+.draft-bar { position: sticky; top: 0; z-index: 10; background: #fff1c2; border-bottom: 2px solid var(--chili); padding: 8px 16px; }
+.editor-form { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+.field { display: flex; flex-direction: column; gap: 2px; font-size: .875rem; }
+.field input, .field select { min-height: 44px; padding: 0 10px; font: inherit; border: 1px solid #e6dccb; border-radius: 8px; background: #fff; }
+.editor-place { border: 1px solid #e6dccb; border-radius: 8px; display: flex; flex-direction: column; gap: 8px; }
+.editor-error { color: var(--chili); margin: 0; }
+.editor-section summary { min-height: 44px; display: flex; align-items: center; }

@@ -1,4 +1,4 @@
-import { render, screen, within, cleanup } from '@testing-library/preact';
+import { render, screen, within, cleanup, waitFor } from '@testing-library/preact';
 import { afterEach, describe, expect, it } from 'vitest';
 import { App } from '../../src/ui/App';
 import { Overview } from '../../src/ui/views/Overview';
@@ -6,6 +6,11 @@ import { sampleTrip } from '../../src/model/sample';
 import { ms } from '../../src/i18n/ms';
 
 afterEach(cleanup);
+
+const store = () => {
+  const m = new Map<string, string>();
+  return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v); }, removeItem: (k: string) => { m.delete(k); } };
+};
 
 describe('Overview', () => {
   it('groups days under each stop with city and cityZh', () => {
@@ -33,15 +38,18 @@ describe('Overview', () => {
   });
 });
 
+const never = (() => new Promise<Response>(() => {})) as unknown as typeof fetch;
+const json = (b: unknown) => new Response(JSON.stringify(b), { status: 200 });
+
 describe('App shell', () => {
   it('shows the stale banner', () => {
-    render(<App initial={{ trip: sampleTrip, stale: true, cachedAt: '2026-12-16T10:00:00Z' }} url="/" />);
+    render(<App initial={{ trip: sampleTrip, stale: true, cachedAt: '2026-12-16T10:00:00Z' }} fetchFn={never} storage={store()} url="/" />);
     expect(screen.getByRole('status').textContent).toContain('Kemas kini terakhir');
     expect(screen.getByRole('status').textContent).toContain('2026');
   });
 
   it('shows no banner when fresh and renders bottom nav', () => {
-    render(<App initial={{ trip: sampleTrip, stale: false }} url="/" />);
+    render(<App initial={{ trip: sampleTrip, stale: false }} fetchFn={never} storage={store()} url="/" />);
     expect(screen.queryByRole('status')).toBeNull();
     const nav = screen.getByRole('navigation');
     for (const l of ['Perjalanan', 'Tempahan', 'Bajet', 'Senarai', 'Kecemasan']) {
@@ -51,12 +59,32 @@ describe('App shell', () => {
   });
 
   it('shows an empty state when there is no trip', () => {
-    render(<App initial={{ trip: null, stale: false }} url="/" />);
+    render(<App initial={{ trip: null, stale: false }} fetchFn={never} storage={store()} url="/" />);
     expect(screen.getByText(ms.empty)).toBeTruthy();
   });
 
-  it('renders a placeholder for not-yet-built routes', () => {
-    render(<App initial={{ trip: sampleTrip, stale: false }} url="/edit" />);
+  it('renders a placeholder for unknown routes', () => {
+    render(<App initial={{ trip: sampleTrip, stale: false }} fetchFn={never} storage={store()} url="/nope" />);
     expect(screen.getByText(ms.comingSoon)).toBeTruthy();
+  });
+
+  it('shows the cached trip immediately with no banner while fetch is pending', () => {
+    render(<App initial={{ trip: sampleTrip, stale: false }} fetchFn={never} storage={store()} url="/" />);
+    expect(screen.getByText(ms.overview.title)).toBeTruthy();
+    expect(screen.queryByRole('status')).toBeNull();
+  });
+
+  it('shows the banner after a rejected fetch and keeps the trip', async () => {
+    const f = (() => Promise.reject(new Error('offline'))) as unknown as typeof fetch;
+    render(<App initial={{ trip: sampleTrip, stale: false }} fetchFn={f} storage={store()} url="/" />);
+    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Kemas kini terakhir'));
+    expect(screen.getByText(ms.overview.title)).toBeTruthy();
+  });
+
+  it('updates the view when a newer trip arrives', async () => {
+    const f = (async () => json({ ...sampleTrip, title: 'Tajuk Baharu' })) as unknown as typeof fetch;
+    render(<App initial={{ trip: sampleTrip, stale: false }} fetchFn={f} storage={store()} url="/" />);
+    await waitFor(() => expect(screen.getByText('Tajuk Baharu')).toBeTruthy());
+    expect(screen.queryByRole('status')).toBeNull();
   });
 });
