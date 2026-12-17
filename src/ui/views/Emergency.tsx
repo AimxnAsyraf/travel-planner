@@ -39,8 +39,10 @@ export function Emergency({ trip }: { trip: Trip; path?: string }) {
                   <a class="btn" href={tel(c.phone)}>{c.phone}</a>
                   {c.address && (
                     <div>
-                      {c.address}{' '}
-                      <a href={amapUrl({ name: c.address, city: '' })} target="_blank" rel="noopener">{ms.day.openAmap}</a>
+                      <div>{c.address}</div>
+                      <div class="item-actions">
+                        <a class="btn" href={amapUrl({ name: c.address, city: '' })} target="_blank" rel="noopener">{ms.day.openAmap}</a>
+                      </div>
                     </div>
                   )}
                 </article>

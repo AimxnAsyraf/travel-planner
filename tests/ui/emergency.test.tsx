@@ -28,6 +28,7 @@ describe('Emergency', () => {
     expect(screen.getByText(ms.emergency.kinds.hotel)).toBeTruthy();
     expect(screen.getByText(ms.emergency.kinds.kedutaan)).toBeTruthy();
     const link = screen.getByText(ms.day.openAmap);
+    expect(link.classList.contains('btn')).toBe(true);
     expect(link.getAttribute('href')).toBe(amapUrl({ name: 'Beijing Road 1', city: '' }));
     expect(screen.getAllByText(ms.day.openAmap)).toHaveLength(1);
   });

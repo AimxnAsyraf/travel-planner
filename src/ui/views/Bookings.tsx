@@ -6,12 +6,19 @@ import { ms } from '../../i18n/ms';
 const ORDER: BookingKind[] = ['penerbangan', 'kereta-api', 'hotel', 'tiket', 'lain'];
 const fmt = new Intl.DateTimeFormat('ms-MY', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Shanghai' });
 
+// Unparseable values (e.g. "TBC" from a spreadsheet import) count as undated.
+const ts = (b: Booking): number => (b.at ? Date.parse(b.at) : NaN);
+
 function byAt(a: Booking, b: Booking): number {
-  if (a.at && b.at) return Date.parse(a.at) - Date.parse(b.at);
-  if (a.at) return -1;
-  if (b.at) return 1;
+  const x = ts(a);
+  const y = ts(b);
+  if (!Number.isNaN(x) && !Number.isNaN(y)) return x - y;
+  if (!Number.isNaN(x)) return -1;
+  if (!Number.isNaN(y)) return 1;
   return 0;
 }
+
+const formatAt = (b: Booking): string => (Number.isNaN(ts(b)) ? (b.at as string) : fmt.format(new Date(b.at as string)));
 
 function CopyButton({ text }: { text: string }) {
   const [done, setDone] = useState(false);
@@ -49,7 +56,7 @@ export function Bookings({ trip }: { trip: Trip; path?: string }) {
             {g.items.map((b) => (
               <article class="item" id={`booking-${b.id}`} key={b.id}>
                 <strong>{b.title}</strong>
-                {b.at && <div>{fmt.format(new Date(b.at))}</div>}
+                {b.at && <div>{formatAt(b)}</div>}
                 {b.ref && (
                   <div class="item-actions">
                     <code class="booking-ref" style="font-family:monospace">{b.ref}</code>
@@ -57,12 +64,14 @@ export function Bookings({ trip }: { trip: Trip; path?: string }) {
                   </div>
                 )}
                 {b.place && (
-                  <div>
-                    {b.place.name}{b.place.nameZh && <> <span>{b.place.nameZh}</span></>}
-                    {' '}<a href={amapUrl(b.place)} target="_blank" rel="noopener">{ms.day.openAmap}</a>
+                  <div>{b.place.name}{b.place.nameZh && <> <span>{b.place.nameZh}</span></>}</div>
+                )}
+                {(b.place || b.url) && (
+                  <div class="item-actions">
+                    {b.place && <a class="btn" href={amapUrl(b.place)} target="_blank" rel="noopener">{ms.day.openAmap}</a>}
+                    {b.url && <a class="btn" href={b.url} target="_blank" rel="noopener">{ms.bookings.openLink}</a>}
                   </div>
                 )}
-                {b.url && <a href={b.url} target="_blank" rel="noopener">{ms.bookings.openLink}</a>}
                 {b.notes && <p class="item-notes">{b.notes}</p>}
               </article>
             ))}
