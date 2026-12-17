@@ -14,7 +14,7 @@ export default defineConfig({
         theme_color: '#C8102E',
         background_color: '#FBF6EE',
         display: 'standalone',
-        icons: [],
+        icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html}'],
