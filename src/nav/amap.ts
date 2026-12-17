@@ -14,7 +14,7 @@ const zhOr = (zh: string | undefined, fallback: string): string => zh || fallbac
 
 export function amapUrl(p: Place): string {
   const name = enc(zhOr(p.nameZh, p.name));
-  if (p.lng !== undefined && p.lat !== undefined) {
+  if (Number.isFinite(p.lng) && Number.isFinite(p.lat)) {
     return `https://uri.amap.com/marker?position=${p.lng},${p.lat}&name=${name}&coordinate=gaode&callnative=1&src=${SRC}`;
   }
   return `https://uri.amap.com/search?keyword=${name}&city=${enc(zhOr(p.cityZh, p.city))}&callnative=1&src=${SRC}`;

@@ -48,3 +48,14 @@ describe('taxiCard', () => {
     expect(c.small).toBeUndefined();
   });
 });
+
+describe('non-finite coordinates (I1)', () => {
+  it('falls back to keyword search when lng/lat are null or NaN', () => {
+    for (const [lng, lat] of [[null, null], [NaN, 30.7], [104.1, undefined]] as const) {
+      const url = amapUrl({ ...full, lng, lat } as unknown as Place);
+      expect(url.startsWith('https://uri.amap.com/search?')).toBe(true);
+      expect(url).not.toContain('null');
+      expect(url).not.toContain('NaN');
+    }
+  });
+});
