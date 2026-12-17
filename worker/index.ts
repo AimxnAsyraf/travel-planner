@@ -2,7 +2,7 @@ import { validateTrip } from '../src/model/validate';
 
 interface KVLike {
   get(key: string): Promise<string | null>;
-  put(key: string, value: string): Promise<void>;
+  put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
 }
 interface FetcherLike {
   fetch(req: Request): Promise<Response>;
@@ -10,7 +10,6 @@ interface FetcherLike {
 export interface Env {
   TRIP: KVLike;
   ASSETS: FetcherLike;
-  PUBLISH_SECRET: string;
 }
 
 const FX_URL = 'https://api.frankfurter.dev/v1/latest?base=CNY&symbols=MYR';
@@ -21,22 +20,10 @@ const json = (data: unknown, status = 200, headers: Record<string, string> = {})
   new Response(JSON.stringify(data), { status, headers: { 'content-type': JSON_TYPE, ...headers } });
 
 const noStore = { 'cache-control': 'no-store' };
+/** Replaced snapshots are kept this long so a bad edit can be undone. */
+const HISTORY_TTL_S = 90 * 24 * 60 * 60;
 
-function safeEqual(a: string, b: string): boolean {
-  if (a.length !== b.length) return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return diff === 0;
-}
-
-function authorised(req: Request, secret: string | undefined): boolean {
-  if (!secret) return false;
-  const m = /^Bearer (.*)$/.exec(req.headers.get('authorization') ?? '');
-  return m !== null && safeEqual(m[1], secret);
-}
-
-async function storedVersion(env: Env): Promise<number> {
-  const raw = await env.TRIP.get('snapshot');
+function versionOf(raw: string | null): number {
   if (!raw) return 0;
   try {
     const v = (JSON.parse(raw) as { version?: unknown }).version;
@@ -53,7 +40,7 @@ async function handleSnapshot(req: Request, env: Env): Promise<Response> {
     return new Response(raw, { headers: { 'content-type': JSON_TYPE, ...noStore } });
   }
   if (req.method !== 'PUT') return json({ error: 'method not allowed' }, 405, noStore);
-  if (!authorised(req, env.PUBLISH_SECRET)) return json({ error: 'unauthorised' }, 401, noStore);
+  // Editing is open to anyone with the link (the group's choice); history below is the safety net.
 
   let body: unknown;
   try {
@@ -66,13 +53,15 @@ async function handleSnapshot(req: Request, env: Env): Promise<Response> {
     return json({ error: 'baseVersion must be a number' }, 400, noStore);
   }
 
-  const current = await storedVersion(env);
+  const previous = await env.TRIP.get('snapshot');
+  const current = versionOf(previous);
   if (b.baseVersion !== current) return json({ currentVersion: current }, 409, noStore);
 
   const result = validateTrip(b.trip);
   if (!result.ok) return json({ errors: result.errors }, 422, noStore);
 
   const stored = { ...result.trip, version: b.baseVersion + 1, publishedAt: new Date().toISOString() };
+  if (previous) await env.TRIP.put(`history:${current}`, previous, { expirationTtl: HISTORY_TTL_S });
   await env.TRIP.put('snapshot', JSON.stringify(stored));
   return json(stored, 200, noStore);
 }

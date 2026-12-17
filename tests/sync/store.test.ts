@@ -95,41 +95,41 @@ describe('publish', () => {
   ];
   for (const [name, res, reason, detail] of failCases) {
     it(`${name} -> ${reason}, draft kept`, async () => {
-      const r = await publish(fx(res), localStorage, sampleTrip, 's3cret');
+      const r = await publish(fx(res), localStorage, sampleTrip);
       expect(r).toMatchObject({ ok: false, reason });
       if (detail !== undefined) expect((r as any).detail).toEqual(detail);
       expect(getDraft(localStorage)).toEqual(sampleTrip);
     });
   }
-  it('sends PUT with bearer and baseVersion', async () => {
+  it('sends PUT with baseVersion and no key', async () => {
     const f = fx(json(sampleTrip));
-    await publish(f, localStorage, sampleTrip, 's3cret');
+    await publish(f, localStorage, sampleTrip);
     const [url, init] = (f as any).mock.calls[0];
     expect(url).toBe('/api/snapshot');
     expect(init.method).toBe('PUT');
-    expect(init.headers.Authorization).toBe('Bearer s3cret');
+    expect(init.headers.Authorization).toBeUndefined();
     expect(JSON.parse(init.body)).toEqual({ baseVersion: sampleTrip.version, trip: sampleTrip });
   });
   it('success clears draft and updates cache', async () => {
     const stored = { ...sampleTrip, version: sampleTrip.version + 1 };
-    const r = await publish(fx(json(stored)), localStorage, sampleTrip, 's');
+    const r = await publish(fx(json(stored)), localStorage, sampleTrip);
     expect(r).toEqual({ ok: true, trip: stored });
     expect(getDraft(localStorage)).toBeNull();
     expect(JSON.parse(localStorage.getItem('trip')!)).toEqual(stored);
     expect(localStorage.getItem('tripCachedAt')).toBeTruthy();
   });
   it.each([500, 502, 503])('%s -> offline, draft kept (m4)', async (status) => {
-    const r = await publish(fx(new Response('<html>Bad gateway</html>', { status })), localStorage, sampleTrip, 's');
+    const r = await publish(fx(new Response('<html>Bad gateway</html>', { status })), localStorage, sampleTrip);
     expect(r).toEqual({ ok: false, reason: 'offline' });
     expect(getDraft(localStorage)).toEqual(sampleTrip);
   });
   it('unparseable 200 body (captive portal) -> offline, draft kept (m4)', async () => {
-    const r = await publish(fx(new Response('<html>login</html>', { status: 200 })), localStorage, sampleTrip, 's');
+    const r = await publish(fx(new Response('<html>login</html>', { status: 200 })), localStorage, sampleTrip);
     expect(r).toEqual({ ok: false, reason: 'offline' });
     expect(getDraft(localStorage)).toEqual(sampleTrip);
   });
   it('invalid 200 body keeps draft', async () => {
-    const r = await publish(fx(json({ nope: 1 })), localStorage, sampleTrip, 's');
+    const r = await publish(fx(json({ nope: 1 })), localStorage, sampleTrip);
     expect(r.ok).toBe(false);
     expect(getDraft(localStorage)).toEqual(sampleTrip);
   });

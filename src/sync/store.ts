@@ -72,12 +72,12 @@ export function discardDraft(storage: KV): void {
   storage.removeItem('draft');
 }
 
-export async function publish(fetchFn: typeof fetch, storage: KV, draft: Trip, secret: string): Promise<PublishResult> {
+export async function publish(fetchFn: typeof fetch, storage: KV, draft: Trip): Promise<PublishResult> {
   let res: Response;
   try {
     res = await fetchFn(SNAPSHOT_URL, {
       method: 'PUT',
-      headers: { Authorization: `Bearer ${secret}`, 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ baseVersion: draft.version, trip: draft }),
       signal: AbortSignal.timeout(15000),
     });

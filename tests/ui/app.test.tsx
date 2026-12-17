@@ -78,7 +78,6 @@ describe('First visit loading (m5)', () => {
 
   it('keeps the editor reachable while loading', () => {
     const st = store();
-    st.setItem('publishSecret', 'k');
     render(<App initial={{ trip: null, stale: false }} fetchFn={never} storage={st} url="/edit" />);
     expect(screen.getByText(ms.editor.noTrip)).toBeTruthy();
   });

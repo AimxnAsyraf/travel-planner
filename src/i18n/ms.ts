@@ -92,10 +92,8 @@ export const ms = {
   },
   editor: {
     title: 'Penyunting',
-    secretLabel: 'Kunci terbitan',
     save: 'Simpan',
     cancel: 'Batal',
-    changeSecret: 'Tukar kunci',
     noTrip: 'Tiada jadual lagi — muat naik data awal dahulu.',
     draftBar: 'Draf belum diterbitkan',
     publish: 'Terbitkan',
@@ -114,7 +112,7 @@ export const ms = {
     place: 'Tempat',
     none: '—',
     errors: {
-      auth: 'Kunci terbitan salah',
+      auth: 'Pelayan menolak terbitan — cuba lagi',
       conflict: 'Versi lebih baharu wujud — muat semula',
       offline: 'Tiada sambungan — draf disimpan',
     },
