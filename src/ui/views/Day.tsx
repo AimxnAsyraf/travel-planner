@@ -4,6 +4,7 @@ import { amapUrl } from '../../nav/amap';
 import { ms } from '../../i18n/ms';
 import { KindIcon } from '../icons';
 import { PlaceLines } from './PlaceLines';
+import { Notes } from './Notes';
 import { formatDay } from './Overview';
 
 const enc = encodeURIComponent;
@@ -31,7 +32,7 @@ export function Day({ trip, date }: { trip: Trip; date: string; path?: string })
               <strong data-testid="item-title">{it.title}</strong>
             </div>
             {it.place && <PlaceLines place={it.place} />}
-            {it.notes && <p class="item-notes">{it.notes}</p>}
+            {it.notes && <Notes text={it.notes} />}
             <div class="item-actions">
               {it.place && (
                 <>

@@ -14,7 +14,7 @@ export function ItemForm({ value, bookings, onSave, onCancel }: { value: Item; b
       <Field label={f.endTime} type="time" value={v.endTime ?? ''} onInput={(x) => setV(setOpt(v, 'endTime', x))} />
       <Select label={f.kind} value={v.kind} options={KINDS} onChange={(x) => setV({ ...v, kind: x as ItemKind })} />
       <Field label={f.title} value={v.title} onInput={(x) => setV({ ...v, title: x })} />
-      <Field label={f.notes} value={v.notes ?? ''} onInput={(x) => setV(setOpt(v, 'notes', x))} />
+      <Field label={f.notes} multiline value={v.notes ?? ''} onInput={(x) => setV(setOpt(v, 'notes', x))} />
       <Select label={f.booking} optional value={v.bookingId ?? ''} options={bookings.map((b) => [b.id, b.title])} onChange={(x) => setV(setOpt(v, 'bookingId', x))} />
       <PlaceFields value={v.place} onChange={(p) => { const { place: _p, ...rest } = v; setV(p ? { ...rest, place: p } : rest); }} />
     </Form>

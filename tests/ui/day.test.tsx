@@ -26,6 +26,15 @@ describe('Day', () => {
     expect(screen.getByText('成都酒店')).toBeTruthy();
   });
 
+  it('keeps line breaks in notes', () => {
+    const trip = structuredClone(sampleTrip);
+    trip.days[0].items[0].notes = 'Naik di: A\nTurun di: B';
+    const { container } = render(<Day trip={trip} date="2027-01-10" />);
+    const notes = container.querySelector('.item-notes') as HTMLElement;
+    expect(notes.querySelectorAll('br').length).toBe(1);
+    expect(notes.textContent).toBe('Naik di: ATurun di: B');
+  });
+
   it('links booking items to the bookings page', () => {
     render(<Day trip={sampleTrip} date="2027-01-10" />);
     const l = screen.getByText(ms.day.viewBooking);

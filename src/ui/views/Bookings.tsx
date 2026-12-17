@@ -3,6 +3,7 @@ import type { Booking, BookingKind, Trip } from '../../model/types';
 import { amapUrl } from '../../nav/amap';
 import { ms } from '../../i18n/ms';
 import { PlaceLines } from './PlaceLines';
+import { Notes } from './Notes';
 
 const ORDER: BookingKind[] = ['penerbangan', 'kereta-api', 'hotel', 'tiket', 'lain'];
 const fmt = new Intl.DateTimeFormat('ms-MY', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Shanghai' });
@@ -74,7 +75,7 @@ export function Bookings({ trip }: { trip: Trip; path?: string }) {
                     {b.url && <a class="btn" href={b.url} target="_blank" rel="noopener">{ms.bookings.openLink}</a>}
                   </div>
                 )}
-                {b.notes && <p class="item-notes">{b.notes}</p>}
+                {b.notes && <Notes text={b.notes} />}
               </article>
             ))}
           </section>
