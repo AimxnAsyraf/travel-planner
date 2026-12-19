@@ -55,7 +55,7 @@ export function Bookings({ trip }: { trip: Trip; path?: string }) {
       <div class="view">
         {groups.length === 0 && <div class="empty">{ms.bookings.empty}</div>}
         {groups.map((g) => (
-          <section key={g.kind}>
+          <section class="card-grid" key={g.kind}>
             <h2 class="stop-head">{ms.bookings.kinds[g.kind]}</h2>
             {g.items.map((b) => (
               <article class="item" id={`booking-${b.id}`} key={b.id}>

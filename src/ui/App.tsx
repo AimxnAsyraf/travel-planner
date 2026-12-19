@@ -71,10 +71,12 @@ function AppContent({ initial, url, fetchFn = fetch, storage = localStorage }: A
   }, []);
 
   const onPublished = (t: Trip) => setState({ trip: t, stale: false, cachedAt: new Date().toISOString() });
+  const cityZh = trip?.stops.find((s) => s.cityZh)?.cityZh;
   const editor = <Editor path="/edit" trip={trip} storage={storage} fetchFn={fetchFn} onPublished={onPublished} />;
 
   return (
     <div class="app">
+      <main class="main">
       {stale && (
         <div class="banner" role="status">
           {ms.offline.banner} {cachedAt ? new Date(cachedAt).toLocaleString('ms-MY', { timeZone: 'Asia/Shanghai' }) : '—'}
@@ -99,7 +101,16 @@ function AppContent({ initial, url, fetchFn = fetch, storage = localStorage }: A
           <Empty default loading={loading} onRetry={refresh} />
         </Router>
       )}
+      </main>
       <nav class="bottom-nav" aria-label={ms.nav.label}>
+        {/* Shown only in the laptop sidebar; on phones the overview hero carries the title. */}
+        {trip && (
+          <a class="nav-brand" href="/" aria-hidden="true" tabIndex={-1}>
+            {/* A name chop: one character per line, like a seal stamp. */}
+            {cityZh && <span class="nav-seal" lang="zh">{[...cityZh].map((ch, i) => <i key={i}>{ch}</i>)}</span>}
+            <span class="nav-trip">{trip.title}</span>
+          </a>
+        )}
         {NAV.map((n) => (
           <a key={n.href} href={n.href} aria-current={navFor(path) === n.href ? 'page' : undefined}>
             <NavIcon name={n.icon} />

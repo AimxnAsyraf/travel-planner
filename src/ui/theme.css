@@ -225,6 +225,122 @@ button { touch-action: manipulation; }
 .editor-error { color: var(--chili); margin: 0; font-size: .875rem; }
 .editor-section summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
 
+/* ---------- wider screens ----------
+   Phones keep the single column above. Tablets get a wider column and two-up cards.
+   Laptops turn the floating bottom bar into a dark sidebar headed by a 成都 name chop,
+   and the overview reads as a ledger: stop on the left, its days on the right. */
+.bottom-nav .nav-brand, .day-jump { display: none; }
+@media (hover: hover) {
+  .day-row:hover { background: var(--sunk); }
+}
+
+@media (min-width: 720px) {
+  .app { max-width: 760px; }
+  .view { padding: 8px 32px 16px; }
+  .hero { padding-left: 32px; padding-right: 32px; }
+  .page-head { padding: 20px 32px 4px; }
+  .banner, .draft-bar { padding-left: 32px; padding-right: 32px; }
+  .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; align-content: start; }
+  .card-grid > .stop-head, .card-grid > .empty { grid-column: 1 / -1; }
+  .tabs { max-width: 420px; }
+}
+
+@media (min-width: 900px) {
+  .app {
+    max-width: none; min-height: 100vh; padding-bottom: 0;
+    display: grid; grid-template-columns: 220px minmax(0, 1fr);
+  }
+  .main { grid-column: 2; grid-row: 1; min-width: 0; width: 100%; max-width: 1120px; padding: 0 40px 72px; }
+
+  /* sidebar */
+  .bottom-nav {
+    position: sticky; top: 0; grid-column: 1; grid-row: 1; height: 100vh;
+    left: auto; right: auto; bottom: auto; max-width: none; margin: 0;
+    flex-direction: column; gap: 4px; padding: 32px 16px; border-radius: 0; box-shadow: none;
+  }
+  .bottom-nav a {
+    flex: none; flex-direction: row; justify-content: flex-start; gap: 12px;
+    min-height: 48px; padding: 0 14px; border-radius: 12px; font-size: .9375rem;
+  }
+  .bottom-nav a:not([aria-current="page"]):not(.nav-brand):hover { background: rgba(247, 241, 231, .08); color: #fff; }
+  .bottom-nav .nav-brand {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 16px;
+    min-height: 0; margin: 0 0 24px; padding: 0 14px 28px; border-radius: 0;
+    border-bottom: 1px solid rgba(233, 223, 208, .14);
+  }
+  .bottom-nav .nav-seal {
+    display: flex; flex-direction: column; align-items: center; padding: 10px 10px; border-radius: 10px;
+    background: var(--chili); color: var(--paper);
+    font: 700 1.75rem/1.1 'Songti SC', 'Noto Serif SC', 'PingFang SC', serif; letter-spacing: .08em;
+    box-shadow: inset 0 0 0 2px rgba(247, 241, 231, .22);
+  }
+  .nav-seal i { display: block; font-style: normal; }
+  .bottom-nav .nav-trip { overflow: visible; white-space: normal; color: #F3EBDF; font: 600 1.125rem/1.3 var(--serif); }
+
+  /* page frame */
+  .view { padding: 8px 0 16px; }
+  .page-head { padding: 56px 0 8px; }
+  .page-title { font-size: 2.6rem; }
+  .banner { margin: 0 -40px; padding: 10px 40px; }
+  .draft-bar { margin: 0 -40px; padding: 12px 40px; }
+
+  /* overview hero: the sidebar chop replaces the watermark */
+  .hero { overflow: visible; padding: 72px 0 32px; }
+  .hero-mark { display: none; }
+  .edit-link { top: 28px; right: 0; }
+  .hero-title { max-width: 16ch; font-size: 3.6rem; }
+  .hero-sub { font-size: 1rem; }
+
+  /* overview ledger */
+  .stop {
+    display: grid; grid-template-columns: 190px minmax(0, 1fr); column-gap: 32px;
+    margin: 0; padding: 28px 0; border-top: 1px solid var(--line);
+  }
+  .stop-head {
+    position: sticky; top: 24px; align-self: start; flex-direction: column; align-items: flex-start; gap: 6px;
+    margin: 0; padding: 10px 0 0; border: 0; font-size: 1.65rem; line-height: 1.15;
+  }
+  .stop-name .zh { display: block; margin-top: 6px; font-size: 1.05rem; }
+  .stop-range { font-size: .875rem; }
+  .day-row { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 16px; min-height: 76px; padding: 12px 12px; border-radius: 0; }
+  .day-title { font-size: 1.0625rem; }
+  .day-meta { font-size: .875rem; }
+  .day-row.today { margin: 6px 0; padding: 14px 12px; }
+
+  /* day timeline and editor read best at a measured width */
+  .timeline, .editor-lock { max-width: 760px; }
+  .day-layout { display: grid; grid-template-columns: minmax(0, 760px) 200px; column-gap: 48px; align-items: start; }
+  .day-jump {
+    position: sticky; top: 32px; display: flex; flex-direction: column; gap: 2px;
+    padding: 12px 0 0; border-top: 1px solid var(--line);
+  }
+  .day-jump-title { margin: 0 0 8px; font: 600 1rem var(--serif); color: var(--ink-2); }
+  .day-jump a {
+    display: grid; grid-template-columns: 32px 1fr; align-items: baseline; gap: 8px;
+    min-height: 40px; padding: 8px 10px; border-radius: 10px; color: var(--ink-2); font-size: .875rem; text-decoration: none;
+  }
+  .day-jump a b { font: 600 1.15rem/1 var(--serif); color: var(--ink); }
+  .day-jump a:hover { background: var(--sunk); color: var(--ink); }
+  .day-jump a[aria-current="page"] { background: var(--card); color: var(--chili); box-shadow: var(--shadow); }
+  .day-jump a[aria-current="page"] b { color: var(--chili); }
+  .card-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); column-gap: 16px; }
+  .check-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .taxi-big { max-width: 880px; }
+}
+
+/* Roomier laptops and desktops: wider margins, and the day page gains a side list of days. */
+@media (min-width: 1200px) {
+  .app { grid-template-columns: 248px minmax(0, 1fr); }
+  .main { padding: 0 56px 72px; }
+  .banner { margin: 0 -56px; padding: 10px 56px; }
+  .draft-bar { margin: 0 -56px; padding: 12px 56px; }
+  .stop { grid-template-columns: 232px minmax(0, 1fr); column-gap: 48px; }
+}
+@media (max-width: 1199px) {
+  .day-layout { display: block; }
+  .day-jump { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }

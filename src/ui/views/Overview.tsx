@@ -64,7 +64,9 @@ export function Overview({ trip, now = new Date() }: { trip: Trip; now?: Date; p
               <span class="stop-name">{s.city}{s.cityZh && <> <span class="zh" lang="zh">{s.cityZh}</span></>}</span>
               <span class="stop-range">{formatRange(s.from, s.to)}</span>
             </h2>
-            {days.filter((d) => d.stopId === s.id).map((d) => <DayRow key={d.date} day={d} today={d.date === today} />)}
+            <div class="stop-days">
+              {days.filter((d) => d.stopId === s.id).map((d) => <DayRow key={d.date} day={d} today={d.date === today} />)}
+            </div>
           </section>
         ))}
       </div>

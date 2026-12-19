@@ -32,6 +32,7 @@ export const ms = {
     notFound: 'Hari atau aktiviti tidak ditemui.',
     back: 'Kembali',
     allDays: 'Semua hari',
+    otherDays: 'Hari lain',
   },
   taxi: {
     back: 'Kembali ke hari',

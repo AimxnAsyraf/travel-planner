@@ -49,6 +49,16 @@ describe('Day', () => {
     expect(l.getAttribute('href')).toBe('/tempahan#booking-b1');
   });
 
+  it('lists every day for jumping between them, marking the current one', () => {
+    render(<Day trip={sampleTrip} date="2027-01-10" />);
+    const jump = screen.getByRole('navigation', { name: ms.day.otherDays });
+    const links = [...jump.querySelectorAll('a')];
+    expect(links.map((l) => l.getAttribute('href'))).toEqual(
+      [...sampleTrip.days].map((d) => d.date).sort().map((d) => `/hari/${d}`),
+    );
+    expect(jump.querySelector('[aria-current="page"]')!.getAttribute('href')).toBe('/hari/2027-01-10');
+  });
+
   it('shows not-found for unknown date', () => {
     render(<Day trip={sampleTrip} date="2030-01-01" />);
     expect(screen.getByText(ms.day.notFound)).toBeTruthy();

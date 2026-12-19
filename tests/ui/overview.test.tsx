@@ -107,7 +107,7 @@ describe('App shell', () => {
   it('shows no banner when fresh and renders bottom nav', () => {
     render(<App initial={{ trip: sampleTrip, stale: false }} fetchFn={never} storage={store()} url="/" />);
     expect(screen.queryByRole('status')).toBeNull();
-    const nav = screen.getByRole('navigation');
+    const nav = screen.getByRole('navigation', { name: ms.nav.label });
     for (const l of ['Perjalanan', 'Tempahan', 'Bajet', 'Senarai', 'Kecemasan']) {
       expect(within(nav).getByText(l)).toBeTruthy();
     }
@@ -116,7 +116,7 @@ describe('App shell', () => {
 
   it('marks the current page in the bottom nav', () => {
     render(<App initial={{ trip: sampleTrip, stale: false }} fetchFn={never} storage={store()} url="/tempahan" />);
-    const nav = screen.getByRole('navigation');
+    const nav = screen.getByRole('navigation', { name: ms.nav.label });
     const current = nav.querySelectorAll('[aria-current="page"]');
     expect(current).toHaveLength(1);
     expect(current[0].textContent).toContain('Tempahan');
@@ -124,7 +124,7 @@ describe('App shell', () => {
 
   it('marks Perjalanan current on a day page', () => {
     render(<App initial={{ trip: sampleTrip, stale: false }} fetchFn={never} storage={store()} url="/hari/2027-01-10" />);
-    expect(screen.getByRole('navigation').querySelector('[aria-current="page"]')!.textContent).toContain('Perjalanan');
+    expect(screen.getByRole('navigation', { name: ms.nav.label }).querySelector('[aria-current="page"]')!.textContent).toContain('Perjalanan');
   });
 
   it('shows an empty state when there is no trip', async () => {
@@ -154,7 +154,7 @@ describe('App shell', () => {
   it('updates the view when a newer trip arrives', async () => {
     const f = (async () => json({ ...sampleTrip, title: 'Tajuk Baharu' })) as unknown as typeof fetch;
     render(<App initial={{ trip: sampleTrip, stale: false }} fetchFn={f} storage={store()} url="/" />);
-    await waitFor(() => expect(screen.getByText('Tajuk Baharu')).toBeTruthy());
+    await waitFor(() => expect(screen.getByRole('heading', { level: 1, name: 'Tajuk Baharu' })).toBeTruthy());
     expect(screen.queryByRole('status')).toBeNull();
   });
 });

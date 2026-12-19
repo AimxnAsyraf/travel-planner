@@ -27,6 +27,7 @@ export function Day({ trip, date }: { trip: Trip; date: string; path?: string })
         )}
         <h1 class="page-title">{formatDay(day.date)}</h1>
       </header>
+      <div class="day-layout">
       <div class="view timeline">
         {sortItems(day.items).map((it) => (
           <article class={`item tl tl-${it.kind}`} key={it.id}>
@@ -50,6 +51,17 @@ export function Day({ trip, date }: { trip: Trip; date: string; path?: string })
             </div>
           </article>
         ))}
+      </div>
+      {/* Laptop only: jump between days without going back to the overview. */}
+      <nav class="day-jump" aria-label={ms.day.otherDays}>
+        <p class="day-jump-title">{ms.day.otherDays}</p>
+        {[...trip.days].sort((a, b) => a.date.localeCompare(b.date)).map((d) => (
+          <a key={d.date} href={`/hari/${enc(d.date)}`} aria-current={d.date === day.date ? 'page' : undefined}>
+            <b>{Number(d.date.slice(8, 10))}</b>
+            <span>{formatDay(d.date)}</span>
+          </a>
+        ))}
+      </nav>
       </div>
     </div>
   );

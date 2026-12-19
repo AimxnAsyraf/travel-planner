@@ -17,7 +17,7 @@ export function Emergency({ trip }: { trip: Trip; path?: string }) {
     <div>
       <header class="page-head"><h1 class="page-title">{ms.emergency.title}</h1></header>
       <div class="view">
-        <section>
+        <section class="card-grid">
           <h2 class="stop-head">{ms.emergency.builtin}</h2>
           {BUILT_IN.map((r) => (
             <article class="item contact" key={r.phone}>
@@ -31,7 +31,7 @@ export function Emergency({ trip }: { trip: Trip; path?: string }) {
           const rows = trip.emergency.filter((c) => c.kind === kind);
           if (rows.length === 0) return null;
           return (
-            <section key={kind}>
+            <section class="card-grid" key={kind}>
               <h2 class="stop-head">{ms.emergency.kinds[kind]}</h2>
               {rows.map((c) => (
                 <article class="item contact" key={c.id}>
