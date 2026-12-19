@@ -43,7 +43,7 @@ export function Lists({ trip, storage = localStorage }: Props) {
         <div class="budget-rate">{`${done}/${items.length}`}</div>
         {items.length === 0 && <div class="empty">{tab === 'checklist' ? ms.lists.emptyChecklist : ms.lists.emptyPacking}</div>}
         {groupItems(items).map((g) => (
-          <section key={g.name}>
+          <section class="card-grid check-grid" key={g.name}>
             <h2 class="stop-head">{g.name}</h2>
             {g.items.map((it) => (
               <label key={it.id} class={`check-row${current.has(it.id) ? ' done' : ''}`}>

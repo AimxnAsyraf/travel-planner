@@ -48,7 +48,7 @@ export function Budget({ trip, fetchLive = defaultFetch, storage = localStorage,
             </div>
           )}
         </section>
-        <section>
+        <section class="card-grid">
           <h2 class="stop-head">{ms.budget.balances}</h2>
           {trip.travellers.map((t) => (
             <div class="item" key={t.id}>
@@ -57,7 +57,7 @@ export function Budget({ trip, fetchLive = defaultFetch, storage = localStorage,
           ))}
         </section>
         {transfers.length > 0 && (
-          <section>
+          <section class="card-grid">
             <h2 class="stop-head">{ms.budget.settle}</h2>
             {transfers.map((t) => (
               <div class="item" key={`${t.from}-${t.to}`}>
@@ -67,7 +67,7 @@ export function Budget({ trip, fetchLive = defaultFetch, storage = localStorage,
           </section>
         )}
         {newest.length > 0 && (
-          <section>
+          <section class="card-grid">
             <h2 class="stop-head">{ms.budget.expenses}</h2>
             {newest.map((e) => (
               <article class="item expense" key={e.id}>
