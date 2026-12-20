@@ -43,6 +43,8 @@ npm run deploy
 
 Terbitan automatik: Worker `chengdu-trip` disambungkan ke repo ini melalui Cloudflare Workers Builds (Settings → Builds). Setiap push ke `main` dibina dengan `npm run build` dan diterbitkan dengan `npx wrangler deploy`, jadi menggabungkan PR terus mengemas kini laman langsung. Data perjalanan (KV) tidak berubah semasa terbitan.
 
+Pratonton PR: cawangan selain `main` dibina dengan arahan Preview `env -u WRANGLER_CI_MATCH_TAG npx wrangler versions upload` (ditetapkan dalam papan pemuka Cloudflare, bukan dalam repo). `env -u` mengelak pepijat Workers Builds yang menghantar `WRANGLER_CI_MATCH_TAG` yang salah dan menggagalkan setiap binaan pratonton: https://github.com/cloudflare/workers-sdk/issues/15682
+
 Muat naik data awal (`data/trip.seed.json`):
 
 ```bash
