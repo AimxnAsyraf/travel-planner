@@ -14,6 +14,7 @@ import { Placeholder } from './views/Placeholder';
 import { Editor } from './views/Editor';
 import { ErrorBoundary } from './ErrorBoundary';
 import { NavIcon, type NavIconName } from './icons';
+import { SCOPE_PAGE, toScope } from './editScope';
 
 const NAV: { href: string; label: string; icon: NavIconName }[] = [
   { href: '/', label: ms.nav.trip, icon: 'trip' },
@@ -28,6 +29,7 @@ export function navFor(path: string): string | null {
   const p = path.split(/[?#]/)[0];
   if (p === '/' || p.startsWith('/hari/') || p.startsWith('/teksi/')) return '/';
   if (p.startsWith('/kad-teksi/')) return '/tempahan';
+  if (p === '/edit' || p.startsWith('/edit/')) return SCOPE_PAGE[toScope(p.split('/')[2])].href;
   return NAV.find((n) => n.href !== '/' && (p === n.href || p.startsWith(`${n.href}/`)))?.href ?? null;
 }
 
@@ -72,7 +74,7 @@ function AppContent({ initial, url, fetchFn = fetch, storage = localStorage }: A
 
   const onPublished = (t: Trip) => setState({ trip: t, stale: false, cachedAt: new Date().toISOString() });
   const cityZh = trip?.stops.find((s) => s.cityZh)?.cityZh;
-  const editor = <Editor path="/edit" trip={trip} storage={storage} fetchFn={fetchFn} onPublished={onPublished} />;
+  const editor = <Editor path="/edit/:scope?" trip={trip} storage={storage} fetchFn={fetchFn} onPublished={onPublished} />;
 
   return (
     <div class="app">

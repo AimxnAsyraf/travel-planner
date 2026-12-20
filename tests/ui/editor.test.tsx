@@ -41,7 +41,7 @@ describe('Editor gate and empty states', () => {
 
 describe('Editor drafting', () => {
   it('adding a checklist item creates a draft and shows it', async () => {
-    render(<Editor trip={trip()} storage={localStorage} />);
+    render(<Editor scope="senarai" trip={trip()} storage={localStorage} />);
     expect(getDraft(localStorage)).toBeNull();
     expect(screen.queryByText(e.draftBar)).toBeNull();
     await addChecklist('Beli eSIM');
@@ -79,7 +79,7 @@ describe('Editor drafting', () => {
   it('rejects a bad expense amount and saves a good one', () => {
     const t = trip();
     t.expenses = [{ id: 'x1', date: '2027-01-10', title: 'Makan malam', amountFen: 12050, paidBy: 't1' }];
-    render(<Editor trip={t} storage={localStorage} />);
+    render(<Editor scope="bajet" trip={t} storage={localStorage} />);
     fireEvent.click(screen.getByRole('button', { name: `${e.edit} Makan malam` }));
     expect((screen.getByLabelText(e.f.amount) as HTMLInputElement).value).toBe('120.50');
     fireEvent.input(screen.getByLabelText(e.f.amount), { target: { value: '1.234' } });
@@ -94,7 +94,7 @@ describe('Editor drafting', () => {
 
 describe('Draft bar', () => {
   const setup = async (fetchFn: typeof fetch, onPublished = vi.fn()) => {
-    render(<Editor trip={trip()} storage={localStorage} fetchFn={fetchFn} onPublished={onPublished} />);
+    render(<Editor scope="senarai" trip={trip()} storage={localStorage} fetchFn={fetchFn} onPublished={onPublished} />);
     await addChecklist('Beli eSIM');
     return onPublished;
   };
@@ -201,7 +201,7 @@ describe('Section row identity', () => {
     const t = trip();
     t.checklist = [{ id: 'a', text: 'A' }, { id: 'b', text: 'B' }, { id: 'c', text: 'C' }];
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
-    render(<Editor trip={t} storage={localStorage} />);
+    render(<Editor scope="senarai" trip={t} storage={localStorage} />);
     fireEvent.click(screen.getByRole('button', { name: `${e.edit} B` }));
     fireEvent.input(screen.getByLabelText(e.f.text), { target: { value: 'B2' } });
     fireEvent.click(screen.getByRole('button', { name: `${e.del} A` }));
@@ -215,7 +215,7 @@ describe('Section row identity', () => {
     const t = trip();
     t.checklist = [{ id: 'a', text: 'A' }, { id: 'b', text: 'B' }, { id: 'c', text: 'C' }];
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
-    render(<Editor trip={t} storage={localStorage} />);
+    render(<Editor scope="senarai" trip={t} storage={localStorage} />);
     fireEvent.click(screen.getByRole('button', { name: `${e.edit} B` }));
     fireEvent.click(screen.getByRole('button', { name: `${e.del} A` }));
     expect(getDraft(localStorage)).toBeNull();
@@ -255,7 +255,7 @@ describe('Editing is locked while publishing (I3)', () => {
   it('disables every form control until the publish settles, then re-enables', async () => {
     let resolve!: (r: Response) => void;
     const f = vi.fn(() => new Promise<Response>((r) => { resolve = r; })) as unknown as typeof fetch;
-    render(<Editor trip={trip()} storage={localStorage} fetchFn={f} />);
+    render(<Editor scope="senarai" trip={trip()} storage={localStorage} fetchFn={f} />);
     await addChecklist('Beli eSIM');
     fireEvent.click(screen.getByRole('button', { name: `${e.edit} Pasang eSIM` }));
     fireEvent.click(screen.getByRole('button', { name: e.publish }));
@@ -263,7 +263,7 @@ describe('Editing is locked while publishing (I3)', () => {
     const lockable = [
       screen.getByLabelText(e.f.text),
       screen.getByRole('button', { name: e.save }),
-      screen.getByRole('button', { name: `${e.add} ${e.sections.stops}` }),
+      screen.getByRole('button', { name: `${e.add} ${e.sections.packing}` }),
       screen.getByRole('button', { name: `${e.del} Beli eSIM` }),
     ];
     for (const el of lockable) expect(el.matches(':disabled'), el.outerHTML).toBe(true);

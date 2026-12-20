@@ -2,6 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import type { Trip } from '../../model/types';
 import { balances, settleUp } from '../../money/split';
 import { formatCny, formatMyr, resolveRate, type Rate } from '../../money/fx';
+import { EditLink } from '../EditLink';
 import { fill, ms } from '../../i18n/ms';
 
 interface Props {
@@ -35,7 +36,7 @@ export function Budget({ trip, fetchLive = defaultFetch, storage = localStorage,
 
   return (
     <div>
-      <header class="page-head"><h1 class="page-title">{ms.budget.title}</h1></header>
+      <header class="page-head has-edit"><EditLink scope="bajet" /><h1 class="page-title">{ms.budget.title}</h1></header>
       <div class="view">
         {trip.expenses.length === 0 && <div class="empty">{ms.budget.empty}</div>}
         <section>

@@ -1,4 +1,4 @@
-import type { Place } from '../model/types';
+import type { GuideEntry, GuideSource, Trip } from '../model/types';
 
 /**
  * Halal food and places to visit in Chengdu, gathered from the web on 2026-12-20.
@@ -6,11 +6,6 @@ import type { Place } from '../model/types';
  * or checked); a source that shows no date carries the date it was read instead.
  * Addresses and hours change: the page tells travellers to confirm on arrival.
  */
-export type GuideKind = 'masjid' | 'halal' | 'tempat' | 'luar';
-
-export interface GuideSource { label: string; url: string; date: string /* as the source gives it */ }
-export interface GuideEntry { id: string; kind: GuideKind; place: Place; note: string; source: GuideSource }
-
 const city = { city: 'Chengdu', cityZh: '成都' };
 
 const HALALCHINA: GuideSource = {
@@ -139,3 +134,8 @@ export const CHENGDU_GUIDE: GuideEntry[] = [
     source: CHOPMARK,
   },
 ];
+
+const inChengdu = (trip: Trip) => trip.stops.some((s) => s.cityZh === '成都' || s.city.toLowerCase() === 'chengdu');
+
+/** The trip's own guide once it has been edited; until then the built-in Chengdu guide, when the trip stops there. */
+export const guideFor = (trip: Trip): GuideEntry[] => trip.guide ?? (inChengdu(trip) ? CHENGDU_GUIDE : []);

@@ -9,8 +9,13 @@ export type BookingKind = 'penerbangan' | 'hotel' | 'kereta-api' | 'tiket' | 'la
 export interface Booking { id: string; kind: BookingKind; title: string; ref?: string; at?: string /* ISO datetime */; place?: Place; url?: string; notes?: string }
 export interface Expense { id: string; date: string; title: string; amountFen: number; paidBy: TravellerId }
 export interface ListItem { id: string; text: string; group?: string }
+export type GuideKind = 'masjid' | 'halal' | 'tempat' | 'luar';
+export interface GuideSource { label: string; url: string; date?: string }
+export interface GuideEntry { id: string; kind: GuideKind; place: Place; note?: string; source?: GuideSource }
 export interface Trip {
   version: number; publishedAt: string; title: string;
   travellers: Traveller[]; stops: Stop[]; days: Day[]; bookings: Booking[];
   expenses: Expense[]; checklist: ListItem[]; packing: ListItem[];
+  /** Halal food and places to visit. Absent until first edited: the app then shows its built-in guide. */
+  guide?: GuideEntry[];
 }

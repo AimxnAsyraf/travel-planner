@@ -3,6 +3,7 @@ import { sortItems } from '../../time/today';
 import { amapUrl } from '../../nav/amap';
 import { ms } from '../../i18n/ms';
 import { BackArrow, KindIcon } from '../icons';
+import { EditLink } from '../EditLink';
 import { PlaceLines } from './PlaceLines';
 import { Notes } from './Notes';
 import { formatDay } from './Overview';
@@ -20,7 +21,8 @@ export function Day({ trip, date }: { trip: Trip; date: string; path?: string })
   const stop = trip.stops.find((s) => s.id === day.stopId);
   return (
     <div>
-      <header class="page-head">
+      <header class="page-head has-edit">
+        <EditLink scope="perjalanan" />
         <a class="back" href="/"><BackArrow />{ms.day.allDays}</a>
         {stop && (
           <p class="kicker">{stop.city}{stop.cityZh && <> <span lang="zh">{stop.cityZh}</span></>}</p>
