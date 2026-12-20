@@ -1,6 +1,6 @@
 import { render, screen, cleanup, fireEvent, waitFor, within } from '@testing-library/preact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { Editor } from '../../src/ui/views/Editor';
+import { Editor, PUBLISHED_NOTICE_MS } from '../../src/ui/views/Editor';
 import { sampleTrip } from '../../src/model/sample';
 import { getDraft, saveDraft } from '../../src/sync/store';
 import { ms } from '../../src/i18n/ms';
@@ -152,6 +152,21 @@ describe('Draft bar', () => {
     expect(screen.queryByText(e.draftBar)).toBeNull();
     expect(getDraft(localStorage)).toBeNull();
     expect(screen.getByText(e.published)).toBeTruthy();
+  });
+
+  it('the published notice goes away on its own', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      await setup(fx(res(200, { ...trip(), version: 2 })));
+      clickPublish();
+      await screen.findByText(e.published);
+      await vi.advanceTimersByTimeAsync(PUBLISHED_NOTICE_MS - 100);
+      expect(screen.getByText(e.published)).toBeTruthy();
+      await vi.advanceTimersByTimeAsync(200);
+      expect(screen.queryByText(e.published)).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('rebases a conflicting draft onto the latest version, then publishes', async () => {

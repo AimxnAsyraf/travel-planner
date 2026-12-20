@@ -1,4 +1,4 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import type { Trip } from '../../model/types';
 import { discardDraft, getDraft, saveDraft, type KV } from '../../sync/store';
 import { ms } from '../../i18n/ms';
@@ -17,6 +17,8 @@ import { BackArrow } from '../icons';
 import { todayInChina } from '../../time/today';
 
 const e = ms.editor;
+/** How long the "Diterbitkan" notice stays before it fades away. */
+export const PUBLISHED_NOTICE_MS = 2500;
 
 interface Props { trip: Trip | null; scope?: string; storage?: KV; fetchFn?: typeof fetch; onPublished?: (t: Trip) => void; path?: string }
 
@@ -25,6 +27,12 @@ export function Editor({ trip, scope: rawScope, storage = localStorage, fetchFn 
   const [done, setDone] = useState(false);
   const [busy, setBusy] = useState(false);
   const work = draft ?? trip;
+
+  useEffect(() => {
+    if (!done) return;
+    const t = setTimeout(() => setDone(false), PUBLISHED_NOTICE_MS);
+    return () => clearTimeout(t);
+  }, [done]);
 
   const change = (t: Trip) => { saveDraft(storage, t); setDraft(t); setDone(false); };
   const set = <K extends keyof Trip>(k: K) => (v: Trip[K]) => work && change({ ...work, [k]: v });
