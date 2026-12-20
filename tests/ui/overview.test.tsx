@@ -100,7 +100,7 @@ describe('App editor stability', () => {
 describe('App shell', () => {
   it('shows the stale banner', () => {
     render(<App initial={{ trip: sampleTrip, stale: true, cachedAt: '2026-12-16T10:00:00Z' }} fetchFn={never} storage={store()} url="/" />);
-    expect(screen.getByRole('status').textContent).toContain('Kemas kini terakhir');
+    expect(screen.getByRole('status').textContent).toContain('Last updated');
     expect(screen.getByRole('status').textContent).toContain('2026');
   });
 
@@ -147,7 +147,7 @@ describe('App shell', () => {
   it('shows the banner after a rejected fetch and keeps the trip', async () => {
     const f = (() => Promise.reject(new Error('offline'))) as unknown as typeof fetch;
     render(<App initial={{ trip: sampleTrip, stale: false }} fetchFn={f} storage={store()} url="/" />);
-    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Kemas kini terakhir'));
+    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Last updated'));
     expect(screen.getByText(ms.overview.title)).toBeTruthy();
   });
 

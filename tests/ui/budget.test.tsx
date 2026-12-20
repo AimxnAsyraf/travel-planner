@@ -37,7 +37,7 @@ describe('Budget', () => {
 
   it('uses cache label with date when live fails', async () => {
     render(<Budget trip={trip()} fetchLive={fail} storage={store({ cnyToMyr: 0.6, date: '2027-01-05' })} now={now} />);
-    expect(await screen.findByText(/Kadar tersimpan \(2027-01-05\)/)).toBeTruthy();
+    expect(await screen.findByText(/Saved rate \(2027-01-05\)/)).toBeTruthy();
   });
 
   it('shows no RM anywhere when no rate exists', async () => {

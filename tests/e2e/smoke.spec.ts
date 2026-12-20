@@ -19,7 +19,7 @@ test('loads, works offline, and links to Amap', async ({ page, context }) => {
   await context.setOffline(true);
   await page.reload();
   await expect(page.getByText('Gambaran Perjalanan')).toBeVisible();
-  await expect(page.getByText(/Kemas kini terakhir/)).toBeVisible();
+  await expect(page.getByText(/Last updated/)).toBeVisible();
 
   await page.locator('a.day-row').first().click();
   const amap = page.locator('a[href^="https://uri.amap.com/"]').first();

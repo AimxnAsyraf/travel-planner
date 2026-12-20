@@ -19,7 +19,7 @@ beforeEach(() => localStorage.clear());
 const e = ms.editor;
 const s = e.sections;
 const trip = (): Trip => structuredClone(sampleTrip);
-const addButtons = () => screen.queryAllByRole('button', { name: new RegExp(`^${e.add} `) }).map((b) => b.getAttribute('aria-label')).filter((l) => l !== `${e.add} ${e.items}`);
+const addButtons = () => screen.queryAllByRole('button', { name: new RegExp(`^${e.add} `) }).map((b) => b.getAttribute('aria-label')).filter((l) => l !== `${e.add} ${e.sections.items}`);
 
 describe('Editor scopes', () => {
   it.each([

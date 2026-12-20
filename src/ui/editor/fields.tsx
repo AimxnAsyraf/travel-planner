@@ -39,7 +39,7 @@ export function Form({ onSave, onCancel, error, children }: { onSave: () => void
       {children}
       {error && <p class="editor-error" role="alert">{error}</p>}
       <div class="item-actions">
-        <button type="submit" class="btn">{e.save}</button>
+        <button type="submit" class="btn btn-primary">{e.save}</button>
         <button type="button" class="btn" onClick={onCancel}>{e.cancel}</button>
       </div>
     </form>
