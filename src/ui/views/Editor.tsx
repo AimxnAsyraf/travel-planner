@@ -5,7 +5,6 @@ import { ms } from '../../i18n/ms';
 import { DraftBar } from '../editor/DraftBar';
 import { BookingForm } from '../editor/BookingForm';
 import { DaysSection } from '../editor/DaysSection';
-import { EmergencyForm } from '../editor/EmergencyForm';
 import { ExpenseForm } from '../editor/ExpenseForm';
 import { ListItemForm } from '../editor/ListItemForm';
 import { Section } from '../editor/Section';
@@ -58,9 +57,6 @@ export function Editor({ trip, storage = localStorage, fetchFn = fetch, onPublis
             blank={() => ({ id: nid(), text: '' })}
             form={(v, save, cancel) => <ListItemForm value={v} onSave={save} onCancel={cancel} />} />
         ))}
-        <Section title={s.emergency} items={work.emergency} label={(x) => x.label} keyOf={(x) => x.id} onChange={set('emergency')}
-          blank={() => ({ id: nid(), kind: 'hotel' as const, label: '', phone: '' })}
-          form={(v, save, cancel) => <EmergencyForm value={v} onSave={save} onCancel={cancel} />} />
         </fieldset>
       </div>
     </div>

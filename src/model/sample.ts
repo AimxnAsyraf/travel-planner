@@ -58,5 +58,4 @@ export const sampleTrip: Trip = {
   ],
   checklist: [{ id: 'c1', text: 'Pasang eSIM' }],
   packing: [{ id: 'p1', text: 'Pasport', group: 'Dokumen' }],
-  emergency: [{ id: 'e1', kind: 'hotel', label: 'Resepsi hotel', phone: '+86 28 0000 0000' }],
 };

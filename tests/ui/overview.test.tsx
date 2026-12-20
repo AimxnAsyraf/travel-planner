@@ -108,7 +108,7 @@ describe('App shell', () => {
     render(<App initial={{ trip: sampleTrip, stale: false }} fetchFn={never} storage={store()} url="/" />);
     expect(screen.queryByRole('status')).toBeNull();
     const nav = screen.getByRole('navigation', { name: ms.nav.label });
-    for (const l of ['Perjalanan', 'Tempahan', 'Bajet', 'Senarai', 'Kecemasan']) {
+    for (const l of ['Perjalanan', 'Tempahan', 'Bajet', 'Senarai', 'Panduan']) {
       expect(within(nav).getByText(l)).toBeTruthy();
     }
     expect(within(nav).queryByText('Edit')).toBeNull();

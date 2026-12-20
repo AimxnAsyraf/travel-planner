@@ -7,7 +7,7 @@ import { Overview } from './views/Overview';
 import { Day } from './views/Day';
 import { BookingTaxiCard, TaxiCard } from './views/TaxiCard';
 import { Bookings } from './views/Bookings';
-import { Emergency } from './views/Emergency';
+import { Guide } from './views/Guide';
 import { Budget } from './views/Budget';
 import { Lists } from './views/Lists';
 import { Placeholder } from './views/Placeholder';
@@ -20,7 +20,7 @@ const NAV: { href: string; label: string; icon: NavIconName }[] = [
   { href: '/tempahan', label: ms.nav.bookings, icon: 'bookings' },
   { href: '/bajet', label: ms.nav.budget, icon: 'budget' },
   { href: '/senarai', label: ms.nav.lists, icon: 'lists' },
-  { href: '/kecemasan', label: ms.nav.emergency, icon: 'emergency' },
+  { href: '/panduan', label: ms.nav.guide, icon: 'guide' },
 ];
 
 /** Which nav entry a path belongs to: day and taxi pages sit under Perjalanan, booking taxi cards under Tempahan. */
@@ -91,7 +91,7 @@ function AppContent({ initial, url, fetchFn = fetch, storage = localStorage }: A
           <Bookings path="/tempahan" trip={trip} />
           <Budget path="/bajet" trip={trip} />
           <Lists path="/senarai" trip={trip} />
-          <Emergency path="/kecemasan" trip={trip} />
+          <Guide path="/panduan" trip={trip} />
           {editor}
           <Placeholder default />
         </Router>
