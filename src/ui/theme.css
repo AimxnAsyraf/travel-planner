@@ -344,3 +344,6 @@ button { touch-action: manipulation; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* guide page: source credit beside the Amap button */
+.guide-source { font-size: .75rem; color: var(--ink-3); text-decoration: underline; text-underline-offset: 2px; }

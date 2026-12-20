@@ -34,12 +34,6 @@ describe('validateTrip', () => {
     expect(errorsOf(t).join('\n')).toContain('paidBy');
   });
 
-  it("rejects emergency kind 'personal'", () => {
-    const t = clone();
-    t.emergency.push({ id: 'e9', kind: 'personal', label: 'Ali', phone: '+60123' });
-    expect(errorsOf(t).join('\n')).toContain('personal');
-  });
-
   it('rejects day.stopId with no matching stop', () => {
     const t = clone();
     t.days[0].stopId = 'missing';
@@ -173,7 +167,6 @@ describe('validateTrip unique keys (I2)', () => {
     ['expenses', (t) => { t.expenses[1].id = 'x1'; }, 'expenses[1].id: duplicate'],
     ['checklist', (t) => { t.checklist.push({ id: 'c1', text: 'X' }); }, 'checklist[1].id: duplicate'],
     ['packing', (t) => { t.packing.push({ id: 'p1', text: 'X' }); }, 'packing[1].id: duplicate'],
-    ['emergency', (t) => { t.emergency.push({ ...t.emergency[0] }); }, 'emergency[1].id: duplicate'],
     ['day dates', (t) => { t.days[1].date = '2027-01-10'; }, 'days[1].date: duplicate'],
   ];
   for (const [name, mutate, expected] of cases) {

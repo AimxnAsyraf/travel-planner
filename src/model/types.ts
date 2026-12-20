@@ -9,10 +9,8 @@ export type BookingKind = 'penerbangan' | 'hotel' | 'kereta-api' | 'tiket' | 'la
 export interface Booking { id: string; kind: BookingKind; title: string; ref?: string; at?: string /* ISO datetime */; place?: Place; url?: string; notes?: string }
 export interface Expense { id: string; date: string; title: string; amountFen: number; paidBy: TravellerId }
 export interface ListItem { id: string; text: string; group?: string }
-export type EmergencyKind = 'hotel' | 'kedutaan' | 'perkhidmatan' | 'personal';
-export interface EmergencyContact { id: string; kind: EmergencyKind; label: string; phone: string; address?: string }
 export interface Trip {
   version: number; publishedAt: string; title: string;
   travellers: Traveller[]; stops: Stop[]; days: Day[]; bookings: Booking[];
-  expenses: Expense[]; checklist: ListItem[]; packing: ListItem[]; emergency: EmergencyContact[];
+  expenses: Expense[]; checklist: ListItem[]; packing: ListItem[];
 }

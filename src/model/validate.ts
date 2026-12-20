@@ -5,7 +5,6 @@ export type ValidationResult = { ok: true; trip: Trip } | { ok: false; errors: s
 const TIME_RE = /^\d{2}:\d{2}$/;
 const ITEM_KINDS = ['aktiviti', 'makan', 'pengangkutan', 'penginapan'];
 const BOOKING_KINDS = ['penerbangan', 'hotel', 'kereta-api', 'tiket', 'lain'];
-const EMERGENCY_KINDS = ['hotel', 'kedutaan', 'perkhidmatan'];
 
 type Rec = Record<string, unknown>;
 const isRec = (x: unknown): x is Rec => typeof x === 'object' && x !== null && !Array.isArray(x);
@@ -82,7 +81,6 @@ export function validateTrip(x: unknown): ValidationResult {
   const expenses = arr('expenses');
   const checklist = arr('checklist');
   const packing = arr('packing');
-  const emergency = arr('emergency');
 
   if (Array.isArray(x.travellers) && travellers.length !== 5) {
     err(`travellers: must contain exactly 5 travellers, got ${travellers.length}`);
@@ -155,17 +153,6 @@ export function validateTrip(x: unknown): ValidationResult {
     });
   });
 
-  emergency.forEach((c, i) => {
-    if (c.kind === 'personal') {
-      err(`emergency[${i}].kind: "personal" contacts are not allowed in trip data`);
-    } else if (!EMERGENCY_KINDS.includes(c.kind as string)) {
-      err(`emergency[${i}].kind: must be one of ${EMERGENCY_KINDS.join(', ')}`);
-    }
-    if (!isStr(c.id)) err(`emergency[${i}].id: must be a non-empty string`);
-    if (!isStr(c.label)) err(`emergency[${i}].label: must be a non-empty string`);
-    if (!isStr(c.phone)) err(`emergency[${i}].phone: must be a non-empty string`);
-  });
-
   const ids = (name: string, list: Rec[]) => checkUnique(list.map((r, i) => [r.id, `${name}[${i}].id`]), 'id', err);
   ids('travellers', travellers);
   ids('stops', stops);
@@ -174,7 +161,6 @@ export function validateTrip(x: unknown): ValidationResult {
   ids('expenses', expenses);
   ids('checklist', checklist);
   ids('packing', packing);
-  ids('emergency', emergency);
   checkUnique(days.map((d, i) => [d.date, `days[${i}].date`]), 'date', err);
 
   return errors.length ? { ok: false, errors } : { ok: true, trip: x as unknown as Trip };
