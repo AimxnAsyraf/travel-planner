@@ -2,6 +2,7 @@ import { useState } from 'preact/hooks';
 import type { ListItem, Trip } from '../../model/types';
 import type { KV } from '../../sync/store';
 import { getTicks, toggleTick, type ListName } from '../../sync/ticks';
+import { EditLink } from '../EditLink';
 import { ms } from '../../i18n/ms';
 
 interface Props { trip: Trip; storage?: KV; path?: string }
@@ -30,7 +31,7 @@ export function Lists({ trip, storage = localStorage }: Props) {
 
   return (
     <div>
-      <header class="page-head"><h1 class="page-title">{ms.lists.title}</h1></header>
+      <header class="page-head has-edit"><EditLink scope="senarai" /><h1 class="page-title">{ms.lists.title}</h1></header>
       <div class="view">
         <div class="tabs" role="tablist">
           {(['checklist', 'packing'] as const).map((n) => (

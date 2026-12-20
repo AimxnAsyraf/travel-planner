@@ -71,7 +71,7 @@ describe('Overview', () => {
 
   it('links to the editor from the home screen', () => {
     render(<Overview trip={sampleTrip} now={new Date('2026-12-01T00:00:00Z')} />);
-    expect(screen.getByRole('link', { name: ms.overview.edit }).getAttribute('href')).toBe('/edit');
+    expect(screen.getByRole('link', { name: ms.overview.edit }).getAttribute('href')).toBe('/edit/perjalanan');
   });
 
   it('highlights nothing outside the trip', () => {
@@ -88,7 +88,7 @@ describe('App editor stability', () => {
     const st = store();
     let resolve!: (r: Response) => void;
     const f = (() => new Promise<Response>((r) => { resolve = r; })) as unknown as typeof fetch;
-    render(<App initial={{ trip: sampleTrip, stale: false }} fetchFn={f} storage={st} url="/edit" />);
+    render(<App initial={{ trip: sampleTrip, stale: false }} fetchFn={f} storage={st} url="/edit/senarai" />);
     fireEvent.click(screen.getByRole('button', { name: `${ms.editor.add} ${ms.editor.sections.checklist}` }));
     fireEvent.input(screen.getByLabelText(ms.editor.f.text), { target: { value: 'separuh' } });
     resolve(json({ ...sampleTrip, version: 2 }));

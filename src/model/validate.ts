@@ -5,6 +5,7 @@ export type ValidationResult = { ok: true; trip: Trip } | { ok: false; errors: s
 const TIME_RE = /^\d{2}:\d{2}$/;
 const ITEM_KINDS = ['aktiviti', 'makan', 'pengangkutan', 'penginapan'];
 const BOOKING_KINDS = ['penerbangan', 'hotel', 'kereta-api', 'tiket', 'lain'];
+const GUIDE_KINDS = ['masjid', 'halal', 'tempat', 'luar'];
 
 type Rec = Record<string, unknown>;
 const isRec = (x: unknown): x is Rec => typeof x === 'object' && x !== null && !Array.isArray(x);
@@ -153,6 +154,28 @@ export function validateTrip(x: unknown): ValidationResult {
     });
   });
 
+  // guide is optional: older trips have none and fall back to the built-in guide.
+  let guide: Rec[] = [];
+  if (x.guide !== undefined) {
+    guide = arr('guide');
+    guide.forEach((g, i) => {
+      const p = `guide[${i}]`;
+      if (!isStr(g.id)) err(`${p}.id: must be a non-empty string`);
+      if (!GUIDE_KINDS.includes(g.kind as string)) err(`${p}.kind: must be one of ${GUIDE_KINDS.join(', ')}`);
+      checkPlace(g.place, `${p}.place`, err);
+      if (g.note !== undefined && typeof g.note !== 'string') err(`${p}.note: must be a string`);
+      if (g.source !== undefined) {
+        const s = g.source;
+        if (!isRec(s)) err(`${p}.source: must be an object`);
+        else {
+          if (!isStr(s.label)) err(`${p}.source.label: must be a non-empty string`);
+          if (typeof s.url !== 'string' || !URL_RE.test(s.url)) err(`${p}.source.url: must start with http:// or https://`);
+          if (s.date !== undefined && typeof s.date !== 'string') err(`${p}.source.date: must be a string`);
+        }
+      }
+    });
+  }
+
   const ids = (name: string, list: Rec[]) => checkUnique(list.map((r, i) => [r.id, `${name}[${i}].id`]), 'id', err);
   ids('travellers', travellers);
   ids('stops', stops);
@@ -161,6 +184,7 @@ export function validateTrip(x: unknown): ValidationResult {
   ids('expenses', expenses);
   ids('checklist', checklist);
   ids('packing', packing);
+  ids('guide', guide);
   checkUnique(days.map((d, i) => [d.date, `days[${i}].date`]), 'date', err);
 
   return errors.length ? { ok: false, errors } : { ok: true, trip: x as unknown as Trip };

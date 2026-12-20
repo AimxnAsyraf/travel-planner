@@ -1,14 +1,12 @@
 import { useState } from 'preact/hooks';
-import type { Trip } from '../../model/types';
-import { CHENGDU_GUIDE, type GuideEntry, type GuideKind } from '../../guide/chengdu';
+import type { GuideEntry, GuideKind, Trip } from '../../model/types';
+import { guideFor } from '../../guide/chengdu';
 import { amapUrl } from '../../nav/amap';
+import { EditLink } from '../EditLink';
 import { ms } from '../../i18n/ms';
 
 type Tab = 'halal' | 'places';
 const GROUPS: Record<Tab, GuideKind[]> = { halal: ['masjid', 'halal'], places: ['tempat', 'luar'] };
-
-/** The guide is for Chengdu; it shows only when the trip stops there. */
-const inChengdu = (trip: Trip) => trip.stops.some((s) => s.cityZh === '成都' || s.city.toLowerCase() === 'chengdu');
 
 function Entry({ e }: { e: GuideEntry }) {
   return (
@@ -16,23 +14,25 @@ function Entry({ e }: { e: GuideEntry }) {
       <strong class="item-title">{e.place.name}</strong>
       {e.place.nameZh && <div class="item-place" lang="zh">{e.place.nameZh}</div>}
       {e.place.addressZh && <div class="place-address" lang="zh">{e.place.addressZh}</div>}
-      <p class="item-notes">{e.note}</p>
+      {e.note && <p class="item-notes">{e.note}</p>}
       <div class="item-actions">
         <a class="btn" href={amapUrl(e.place)} target="_blank" rel="noopener">{ms.day.openAmap}</a>
-        <a class="guide-source" href={e.source.url} target="_blank" rel="noopener">
-          {ms.guide.source}: {e.source.label} · {e.source.date}
-        </a>
+        {e.source && (
+          <a class="guide-source" href={e.source.url} target="_blank" rel="noopener">
+            {ms.guide.source}: {e.source.label}{e.source.date && ` · ${e.source.date}`}
+          </a>
+        )}
       </div>
     </article>
   );
 }
 
-export function Guide({ trip, entries = CHENGDU_GUIDE }: { trip: Trip; entries?: GuideEntry[]; path?: string }) {
+export function Guide({ trip }: { trip: Trip; path?: string }) {
   const [tab, setTab] = useState<Tab>('halal');
-  const shown = inChengdu(trip) ? entries : [];
+  const shown = guideFor(trip);
   return (
     <div>
-      <header class="page-head"><h1 class="page-title">{ms.guide.title}</h1></header>
+      <header class="page-head has-edit"><EditLink scope="panduan" /><h1 class="page-title">{ms.guide.title}</h1></header>
       <div class="view">
         <div class="tabs" role="tablist">
           {(['halal', 'places'] as const).map((t) => (

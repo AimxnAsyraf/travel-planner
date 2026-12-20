@@ -19,8 +19,8 @@ describe('Guide', () => {
     const amap = screen.getAllByText(ms.day.openAmap)[0];
     expect(amap.getAttribute('href')).toBe(amapUrl(mosque.place));
     const src = document.querySelector('.guide-source')!;
-    expect(src.getAttribute('href')).toBe(mosque.source.url);
-    expect(src.textContent).toContain(mosque.source.date);
+    expect(src.getAttribute('href')).toBe(mosque.source!.url);
+    expect(src.textContent).toContain(mosque.source!.date);
   });
 
   it('switches to places to visit', () => {
@@ -33,8 +33,8 @@ describe('Guide', () => {
 
   it('every entry has a source link and a date', () => {
     for (const e of CHENGDU_GUIDE) {
-      expect(e.source.url).toMatch(/^https:\/\//);
-      expect(e.source.date.length).toBeGreaterThan(0);
+      expect(e.source!.url).toMatch(/^https:\/\//);
+      expect(e.source!.date!.length).toBeGreaterThan(0);
     }
   });
 
