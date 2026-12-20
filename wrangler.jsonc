@@ -16,5 +16,14 @@
 			"id": "e4d6f248880b4e508f16802fd5831e89",
 			"remote": true
 		}
-	]
+	],
+	// PR previews (`wrangler preview`) get their own KV namespace so they never touch the real trip.
+	"previews": {
+		"kv_namespaces": [
+			{
+				"binding": "TRIP",
+				"id": "e134c347332b4ea6a49d5d9997b540c8"
+			}
+		]
+	}
 }
