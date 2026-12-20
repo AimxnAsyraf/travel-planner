@@ -8,15 +8,19 @@ interface Props<T> {
   title: string;
   items: T[];
   label: (t: T) => string;
+  /** A second, quieter line under the label: dates, type, amount and so on. */
+  meta?: (t: T) => string | undefined;
   keyOf: (t: T) => string;
   blank: () => T;
   form: (value: T, save: (v: T) => void, cancel: () => void) => ComponentChildren;
   onChange: (items: T[]) => void;
+  /** Nested list shown under a row, e.g. a day's activities. */
   detail?: (item: T, set: (v: T) => void) => ComponentChildren;
+  detailLabel?: (item: T) => string;
 }
 
-/** List rows with Ubah / Padam and a Tambah button; forms open inline. */
-export function Section<T>({ title, items, label, keyOf, blank, form, onChange, detail }: Props<T>) {
+/** A card listing one kind of trip item, with Add at the top and Edit / Delete on each row; forms open inline. */
+export function Section<T>({ title, items, label, meta, keyOf, blank, form, onChange, detail, detailLabel }: Props<T>) {
   const [editing, setEditing] = useState<string | 'new' | null>(null);
   const close = () => setEditing(null);
   const replaceAt = (k: string, v: T) => onChange(items.map((x) => (keyOf(x) === k ? v : x)));
@@ -31,24 +35,41 @@ export function Section<T>({ title, items, label, keyOf, blank, form, onChange, 
   };
   return (
     <section class="editor-section">
-      <h2 class="stop-head">{title}</h2>
+      <header class="editor-section-head">
+        <h2 class="editor-section-title">{title} <span class="editor-count">{items.length}</span></h2>
+        {editing !== 'new' && (
+          <button type="button" class="btn btn-small" aria-label={`${e.add} ${title}`} onClick={() => setEditing('new')}>+ {e.add}</button>
+        )}
+      </header>
+      {editing === 'new' && <div class="editor-row editing">{form(blank(), saveAt('new'), close)}</div>}
+      {items.length === 0 && editing !== 'new' && <p class="editor-empty">{e.empty}</p>}
       {items.map((it) => {
         const k = keyOf(it);
+        const sub = meta?.(it);
         return (
-        <div key={k} class="item">
-          <div class="item-head">
-            <strong style="flex:1">{label(it) || e.none}</strong>
-            <button type="button" class="btn" aria-label={`${e.edit} ${label(it)}`} onClick={() => setEditing(k)}>{e.edit}</button>
-            <button type="button" class="btn" aria-label={`${e.del} ${label(it)}`} onClick={() => remove(k)}>{e.del}</button>
+          <div key={k} class={`editor-row${editing === k ? ' editing' : ''}`}>
+            <div class="editor-row-head">
+              <div class="editor-row-text">
+                <strong>{label(it) || e.none}</strong>
+                {sub && <span class="editor-meta">{sub}</span>}
+              </div>
+              {editing !== k && (
+                <div class="editor-row-actions">
+                  <button type="button" class="btn btn-small" aria-label={`${e.edit} ${label(it)}`} onClick={() => setEditing(k)}>{e.edit}</button>
+                  <button type="button" class="btn btn-small btn-danger" aria-label={`${e.del} ${label(it)}`} onClick={() => remove(k)}>{e.del}</button>
+                </div>
+              )}
+            </div>
+            {editing === k && form(it, saveAt(k), close)}
+            {detail && (
+              <details class="editor-detail">
+                <summary>{detailLabel?.(it) ?? title}</summary>
+                {detail(it, (v) => replaceAt(k, v))}
+              </details>
+            )}
           </div>
-          {editing === k && form(it, saveAt(k), close)}
-          {detail && <details><summary>{e.items}</summary>{detail(it, (v) => replaceAt(k, v))}</details>}
-        </div>
         );
       })}
-      {editing === 'new' ? form(blank(), saveAt('new'), close) : (
-        <button type="button" class="btn" aria-label={`${e.add} ${title}`} onClick={() => setEditing('new')}>{e.add}</button>
-      )}
     </section>
   );
 }

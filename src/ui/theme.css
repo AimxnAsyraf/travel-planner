@@ -212,7 +212,6 @@ button { touch-action: manipulation; }
 .budget-rate { margin: 4px 0; font-size: .8125rem; color: var(--ink-3); }
 
 /* ---------- editor ---------- */
-.draft-bar { position: sticky; top: 0; z-index: 10; background: var(--gold-soft); border-bottom: 1px solid #E8D3A6; padding: 10px 20px; }
 .editor-form { display: flex; flex-direction: column; gap: 10px; padding: 8px 0; }
 .field { display: flex; flex-direction: column; gap: 4px; font-size: .8125rem; font-weight: 500; color: var(--ink-2); }
 .field input, .field select, .field textarea {
@@ -226,6 +225,30 @@ button { touch-action: manipulation; }
 .editor-lock { border: 0; padding: 0; margin: 0; min-width: 0; }
 .editor-error { color: var(--chili); margin: 0; font-size: .875rem; }
 .editor-section summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+.editor-hint { margin: 6px 0 0; font-size: .875rem; color: var(--ink-3); }
+.editor-section { margin: 18px 0 26px; }
+.editor-section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px solid var(--line); }
+.editor-section-title { margin: 0; font: 600 1.3rem/1.2 var(--serif); color: var(--ink); }
+.editor-count { display: inline-block; min-width: 22px; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: var(--sunk); color: var(--ink-3); font: 600 .75rem/1.6 var(--sans); text-align: center; vertical-align: middle; }
+.editor-empty { margin: 0 0 8px; color: var(--ink-3); font-size: .875rem; }
+.editor-row { background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 10px 14px; margin-bottom: 8px; box-shadow: var(--shadow); }
+.editor-row.editing { border-color: var(--chili); box-shadow: 0 0 0 3px var(--chili-soft); }
+.editor-row-head { display: flex; align-items: center; gap: 12px; }
+.editor-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.editor-row-text strong { font-weight: 600; line-height: 1.35; }
+.editor-meta { font-size: .8125rem; color: var(--ink-3); }
+.editor-row-actions { flex: none; display: flex; gap: 6px; }
+.editor-detail { margin-top: 6px; border-top: 1px dashed var(--line); }
+.editor-detail summary { font-size: .875rem; font-weight: 600; color: var(--ink-2); }
+.editor-detail .editor-section { margin: 4px 0 8px; }
+.editor-detail .editor-section-title { font-size: 1.05rem; }
+.btn-small { min-height: 36px; padding: 0 12px; font-size: .8125rem; }
+.btn-danger { color: var(--chili); }
+.btn-danger:hover { background: var(--chili-soft); }
+.sync-bar { position: sticky; top: 0; z-index: 10; padding: 10px 20px; background: var(--sunk); border-bottom: 1px solid var(--line); font-size: .875rem; color: var(--ink-2); }
+.sync-ok { background: #E6F1E4; color: #2F5D2A; border-color: #CFE3CB; font-weight: 600; }
+.sync-error { background: var(--gold-soft); color: var(--ink); border-color: #E8D3A6; }
+.sync-error ul { margin: 6px 0 0; padding-left: 18px; }
 
 /* ---------- wider screens ----------
    Phones keep the single column above. Tablets get a wider column and two-up cards.
@@ -241,7 +264,7 @@ button { touch-action: manipulation; }
   .view { padding: 8px 32px 16px; }
   .hero { padding-left: 32px; padding-right: 32px; }
   .page-head { padding: 20px 32px 4px; }
-  .banner, .draft-bar { padding-left: 32px; padding-right: 32px; }
+  .banner, .sync-bar { padding-left: 32px; padding-right: 32px; }
   .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; align-content: start; }
   .card-grid > .stop-head, .card-grid > .empty { grid-column: 1 / -1; }
   .tabs { max-width: 420px; }
@@ -285,7 +308,7 @@ button { touch-action: manipulation; }
   .page-head.has-edit { padding-right: 140px; }
   .page-title { font-size: 2.6rem; }
   .banner { margin: 0 -40px; padding: 10px 40px; }
-  .draft-bar { margin: 0 -40px; padding: 12px 40px; }
+  .sync-bar { margin: 0 -40px; padding: 12px 40px; }
 
   /* overview hero: the sidebar chop replaces the watermark */
   .hero { overflow: visible; padding: 72px 0 32px; }
@@ -336,7 +359,7 @@ button { touch-action: manipulation; }
   .app { grid-template-columns: 248px minmax(0, 1fr); }
   .main { padding: 0 56px 72px; }
   .banner { margin: 0 -56px; padding: 10px 56px; }
-  .draft-bar { margin: 0 -56px; padding: 12px 56px; }
+  .sync-bar { margin: 0 -56px; padding: 12px 56px; }
   .stop { grid-template-columns: 232px minmax(0, 1fr); column-gap: 48px; }
 }
 @media (max-width: 1199px) {
